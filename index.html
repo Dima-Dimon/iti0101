@@ -1488,6 +1488,7 @@ const KEY='iti0101-v1';
 let S={v:1,t:0,exam:'2026-12-30',cards:{}};
 try{const j=localStorage.getItem(KEY);if(j){const o=JSON.parse(j);if(o&&o.cards)S=o}}catch(e){}
 const cs=id=>S.cards[id]||(S.cards[id]={n:0,s:0,iv:0,due:0,lap:0});
+const ONGH=/github\.io$/.test(location.hostname);
 let db=null,uid=null,saveT=null,saving=false,dirty=false,cloud='local';
 function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,1500)}
 async function flush(){if(!db||!uid||saving||!dirty)return;saving=true;dirty=false;
@@ -1500,10 +1501,19 @@ function mergeState(a,b){const o=Object.assign({},b,a);o.cards={};const ids=new 
  const ex=new Map();[...(b.exh||[]),...(a.exh||[])].forEach(e=>ex.set(e.t,e));o.exh=[...ex.values()].sort((x,y)=>x.t-y.t).slice(-20);
  const rp=new Map();[...(b.rep||[]),...(a.rep||[])].forEach(e=>rp.set(e.t,e));o.rep=[...rp.values()].slice(-30);
  ['help','onb','mig1','mig2','ruex'].forEach(k=>{if(a[k]||b[k])o[k]=a[k]||b[k]});o.exam=(a.t||0)>=(b.t||0)?a.exam:b.exam;o.t=Date.now();return o}
+const FBC={apiKey:"AIzaSyD0lSRXgQ1dMsygzNzjL46teEG2OudAIzU",authDomain:"iti0101.firebaseapp.com",projectId:"iti0101",storageBucket:"iti0101.firebasestorage.app",messagingSenderId:"783148902550",appId:"1:783148902550:web:4b0c088f5b82464bb2bab7"};
+let fbErr='';
+async function fbDb(){const V='https://www.gstatic.com/firebasejs/10.12.2/';
+ const [A,Au,F]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
+ const app=A.initializeApp(FBC),auth=Au.getAuth(app);await auth.authStateReady();if(!auth.currentUser)await Au.signInAnonymously(auth);
+ const fs=F.getFirestore(app),P=p=>p.replace(/^data\/users\/([^/]+)\/progress$/,'users/$1');
+ return{uid:auth.currentUser.uid,db:{doc:p=>({get:async()=>{const x=await F.getDoc(F.doc(fs,P(p)));return x.exists()?x.data():null},set:o=>F.setDoc(F.doc(fs,P(p)),o)}),
+  collection:p=>({get:async()=>(await F.getDocs(F.collection(fs,p))).docs.map(d=>({id:d.id,data:d.data()}))})}}}
 async function initCloud(){
- try{for(let i=0;i<30&&!(window.claude&&claude.use);i++)await new Promise(r=>setTimeout(r,100));if(!window.claude||!claude.use)return;
+ try{if(ONGH){try{const f=await Promise.race([fbDb(),new Promise((_,j)=>setTimeout(()=>j({code:'aegus'}),15000))]);uid=f.uid;db=f.db}catch(e){fbErr=String(e&&(e.code||e.message)||e).slice(0,80);cloud='err';syncLabel();return}}
+  else{for(let i=0;i<30&&!(window.claude&&claude.use);i++)await new Promise(r=>setTimeout(r,100));if(!window.claude||!claude.use)return;
   const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return;
-  const id=await u.id();if(!id)return;uid=id;db=d;
+  const id=await u.id();if(!id)return;uid=id;db=d}
   const r=await Promise.race([db.doc('data/users/'+uid+'/progress').get(),new Promise(res=>setTimeout(()=>res('TO'),10000))]);
   if(r==='TO'){cloud='err';syncLabel();return}
   let data=r;if(r&&typeof r.data==='function')data=r.data();else if(r&&r.data!==undefined)data=r.data;
@@ -1522,8 +1532,7 @@ let lastBoard='';
 async function pushBoard(force){if(!db||!uid)return;const r=boardRow(),k=JSON.stringify({...r,t:0,sec:Math.floor(r.sec/300)});if(!force&&k===lastBoard)return;
  try{await db.doc('board/'+uid).set(r);lastBoard=k}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dirty){clearTimeout(saveT);flush()}});
-const ONGH=/github\.io$/.test(location.hostname);
-function openSync(){const t={cloud:'✓ Progress salvestub sinu Claude\'i kontole ja on igas seadmes sama.',local:ONGH?'Progress salvestub <b>selles brauseris</b> (kontot pole vaja). Et see ei kaoks: ära kustuta brauseri andmeid, lisa leht avalehele („Lisa avaekraanile“) ja tee aeg-ajalt varukood. Teise seadmesse saad progressi viia varukoodiga.':'⚠ Progress salvestub <b>ainult selles seadmes</b>: platvorm ei andnud sulle kasutaja-ID-d (pole sisse logitud või rakendus on avatud väljaspool Claude\'i). Kasuta allolevat varukoodi.',err:'⚠ Sa avasid rakenduse <b>avaliku lingiga</b> — sellisel juhul ei luba Claude pilve salvestada ega edetabelisse kirjutada. Progress salvestub <b>selle brauseri mällu</b>.<br><br>Et see ei kaoks: ava link tavalises brauseris (Chrome/Safari), mitte Claude\'i äpis, ja lisa avalehele. Iga paari päeva tagant tee varukood. Edetabelisse pääsemiseks palu omanikul lisada sinu e-post.'}[cloud];
+function openSync(){const t=ONGH?{cloud:'✓ Progress salvestub pilve ja oled edetabelis. Pilv on seotud <b>selle brauseriga</b> — teise seadmesse vii progress varukoodiga.',local:'Ühendan pilvega…',err:'⚠ Pilvega ei saanud ühendust'+(fbErr?' (<span class="mn">'+esc(fbErr)+'</span>)':'')+'. Progress on alles <b>selle brauseri mälus</b>. Tee varukood.'}[cloud]:{cloud:'✓ Progress salvestub sinu Claude\'i kontole ja on igas seadmes sama.',local:ONGH?'Progress salvestub <b>selles brauseris</b> (kontot pole vaja). Et see ei kaoks: ära kustuta brauseri andmeid, lisa leht avalehele („Lisa avaekraanile“) ja tee aeg-ajalt varukood. Teise seadmesse saad progressi viia varukoodiga.':'⚠ Progress salvestub <b>ainult selles seadmes</b>: platvorm ei andnud sulle kasutaja-ID-d (pole sisse logitud või rakendus on avatud väljaspool Claude\'i). Kasuta allolevat varukoodi.',err:'⚠ Sa avasid rakenduse <b>avaliku lingiga</b> — sellisel juhul ei luba Claude pilve salvestada ega edetabelisse kirjutada. Progress salvestub <b>selle brauseri mällu</b>.<br><br>Et see ei kaoks: ava link tavalises brauseris (Chrome/Safari), mitte Claude\'i äpis, ja lisa avalehele. Iga paari päeva tagant tee varukood. Edetabelisse pääsemiseks palu omanikul lisada sinu e-post.'}[cloud];
  $('ssht').innerHTML=t;$('bkm').textContent='';$('bkt').value='';$('ssh').classList.add('up')}
 function bkCode(){try{return'ITI1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){return''}}
 $('sync').onclick=openSync;$('sshx').onclick=()=>$('ssh').classList.remove('up');
@@ -1621,13 +1630,13 @@ function openTopic(w){const all=CARDS.filter(c=>c.w===w),e=dayStart(Date.now())+
 let lbData=null;
 async function openBoard(){$('lsh').classList.add('up');$('lcode').textContent='#'+myCode();$('lnick').value=S.nick||'';$('lnick').placeholder='#'+myCode();
  $('lme').textContent=`valmidus ${readiness()}% · kuldseid ${CARDS.filter(gold).length} · äpis ${fmtT(S.sec)}`;
- if(!db||!uid){$('lst').innerHTML=ONGH?'<div style="padding:18px 4px;color:var(--mut);font-size:14px;line-height:1.5">Ühine edetabel lisandub varsti. Sinu enda tulemused on üleval.</div>':'<div style="padding:18px 4px;color:var(--mut);font-size:14px;line-height:1.5">Edetabel vajab ühendust Claude\'i kontoga. Praegu on progress ainult selles seadmes.</div>';return}
+ if(!db||!uid){$('lst').innerHTML=ONGH?'<div style="padding:18px 4px;color:var(--mut);font-size:14px;line-height:1.5">'+(cloud==='err'?'Pilvega ei saanud ühendust'+(fbErr?' ('+esc(fbErr)+')':'')+'.':'Ühendan…')+'</div>':'<div style="padding:18px 4px;color:var(--mut);font-size:14px;line-height:1.5">Edetabel vajab ühendust Claude\'i kontoga. Praegu on progress ainult selles seadmes.</div>';return}
  if(!lbData)$('lst').innerHTML='<div class="px" style="padding:18px 4px;color:var(--mut)">LAEN…</div>';
  await pushBoard(true);
  try{const r=await Promise.race([db.collection('board').get(),new Promise(res=>setTimeout(()=>res('TO'),10000))]);if(r==='TO')throw 0;
   const docs=r&&r.docs?r.docs:Array.isArray(r)?r:[];lbData=docs.map(d=>{const v=typeof d.data==='function'?d.data():(d.data||d);return{id:d.id||(d.ref&&d.ref.id)||'',...v}}).filter(x=>x&&x.code);renderBoard()}
  catch(e){if(!lbData)$('lst').innerHTML='<div style="padding:18px 4px;color:var(--mut);font-size:14px">Edetabelit ei õnnestunud laadida. Proovi hiljem uuesti.</div>'}}
-function renderBoard(){if(!lbData)return;const me=uid;const L=lbData.map(x=>x.id===me?{...x,...boardRow(),id:me}:x);if(!L.some(x=>x.id===me))L.push({...boardRow(),id:me});
+function renderBoard(){if(!lbData)return;const me=uid;const bc=new Map();lbData.forEach(x=>{const k=String(x.code);const o=bc.get(k);if(!o||x.id===me||(o.id!==me&&(x.t||0)>(o.t||0)))bc.set(k,x)});const L=[...bc.values()].filter(x=>x.id===me||x.code!==myCode()).map(x=>x.id===me?{...x,...boardRow(),id:me}:x);if(!L.some(x=>x.id===me))L.push({...boardRow(),id:me});
  L.sort((a,b)=>(b.rd||0)-(a.rd||0)||(b.gold||0)-(a.gold||0)||(b.lrn||0)-(a.lrn||0)||(a.sec||0)-(b.sec||0));
  const BITS=['001','010','011'];
  $('lst').innerHTML=L.map((x,i)=>{const nm=String(x.nick||'').trim()||('#'+String(x.code||'????'));const p=i+1;
