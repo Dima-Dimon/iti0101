@@ -310,6 +310,42 @@ button.ttc.res{border-color:color-mix(in srgb,var(--a) 60%,transparent)}
  .tile:hover,.ttc:hover,.hbtn:hover,.jk:not(:disabled):hover,.chipbtn:hover{filter:brightness(1.08);border-color:var(--a)}
  .op,.row,.go{transition:transform .12s,border-color .12s,background .15s,filter .12s}
 }
+
+/* ---------- arvuti: täislaius ---------- */
+#hleft,#hright{display:contents}
+#kbh2{display:none}
+#dstat{display:none}
+.dst{background:var(--btn);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
+@media (min-width:1000px) and (min-height:560px){
+ #kbh{display:none!important}
+ #app{max-width:1120px;height:calc(100dvh - 40px);margin:20px auto;border-radius:26px;transform:translateZ(0);box-shadow:0 0 0 1px var(--ln),0 40px 100px rgba(0,0,0,.25)}
+ /* avaleht: 2 veergu */
+ #home.on{flex-direction:row}
+ #hleft{display:flex;flex-direction:column;width:440px;flex:none;position:relative;border-right:1px solid var(--ln)}
+ #hright{display:flex;flex-direction:column;flex:1;min-width:0;position:relative;padding-top:30px}
+ #hfoot{position:relative!important;margin-top:auto;background:none!important;padding:18px 22px 26px!important}
+ #dstat{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:22px 22px 0}
+ #quiz #stm{flex:0 1 auto!important;min-height:240px}
+ #quiz #cw{max-height:380px}
+ #tl .row{padding:15px 6px}
+ #kbh2{display:block;margin-top:12px;font-size:11px;color:var(--mut);text-align:center;opacity:.8}
+ #kbh2 b{color:var(--tx);font-weight:600}
+ #hright>div:first-child{margin:0 28px!important}
+ #tlw{padding:6px 28px 30px!important}
+ #tl{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+ #tl>.row[data-w="weak"]{grid-column:1/-1}
+ #home #tt{font-size:40px!important}
+ /* sessioon, eksam, kokkuvõte: kitsam keskveerg */
+ #quiz,#exm,#exr,#sum{padding-left:max(0px,calc(50% - 390px));padding-right:max(0px,calc(50% - 390px))}
+ #exr>div:last-child,#sum>div:last-child{left:max(0px,calc(50% - 390px))!important;right:max(0px,calc(50% - 390px))!important}
+ #quiz #q{font-size:24px}
+ #quiz .op{font-size:16px;padding:12px 14px}
+ #sheet{max-width:780px}
+ #rupop{left:calc(50% - 280px);right:calc(50% - 280px)}
+ /* lehed → keskel aknad */
+ .sheet:not(#sheet){top:50%;bottom:auto;left:50%;right:auto;margin:0;width:min(560px,calc(100% - 40px));max-height:min(86%,780px);border-radius:24px;padding-bottom:24px;transform:translate(-50%,-46%) scale(.97);opacity:0;visibility:hidden;transition:transform .28s cubic-bezier(.2,.9,.25,1),opacity .22s,visibility .28s}
+ .sheet.up:not(#sheet){transform:translate(-50%,-50%);opacity:1;visibility:visible;box-shadow:0 0 0 100vmax rgba(0,0,0,.42),0 30px 80px rgba(0,0,0,.35)}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -323,6 +359,7 @@ button.ttc.res{border-color:color-mix(in srgb,var(--a) 60%,transparent)}
 <!-- HOME -->
 <section id="home" class="scr">
   <div id="hbin" class="bin" style="height:90px" aria-hidden="true"></div>
+<div id="hleft">
   <div style="position:relative;padding:26px 22px 0">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <span id="dt" class="px" style="color:var(--mut)"></span>
@@ -343,8 +380,7 @@ button.ttc.res{border-color:color-mix(in srgb,var(--a) 60%,transparent)}
       <span id="rd" style="display:flex;gap:3px;margin-top:8px"></span>
     </button>
   </div>
-  <div style="position:relative;margin:18px 22px 0;padding-bottom:6px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between"><span class="px" style="color:var(--mut)">TEEMAD</span><span class="px" style="color:var(--mut)">ÕPITUD / KOKKU</span></div>
-  <div id="tlw" class="scroll-y" style="position:relative;flex:1;min-height:0;overflow-y:auto;padding:4px 22px 190px"><div id="tl"></div></div>
+  <div id="dstat"></div>
   <div id="hfoot" style="position:absolute;left:0;right:0;bottom:0;z-index:3;padding:30px 22px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent 0,var(--fade) 26px);pointer-events:none">
     
     <div style="display:flex;gap:8px;pointer-events:auto">
@@ -353,7 +389,13 @@ button.ttc.res{border-color:color-mix(in srgb,var(--a) 60%,transparent)}
       <button class="bt" id="be"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="ti" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Õhtu</button>
     </div>
     <button id="go" class="go" style="margin-top:10px;pointer-events:auto">Alusta</button>
+    <div id="kbh2" class="mn"><b>1–4</b> vali · <b>Enter</b> kontrolli / edasi · <b>Esc</b> sulge · <b>R</b> RU</div>
   </div>
+</div>
+<div id="hright">
+  <div style="position:relative;margin:18px 22px 0;padding-bottom:6px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between"><span class="px" style="color:var(--mut)">TEEMAD</span><span class="px" style="color:var(--mut)">ÕPITUD / KOKKU</span></div>
+  <div id="tlw" class="scroll-y" style="position:relative;flex:1;min-height:0;overflow-y:auto;padding:4px 22px 190px"><div id="tl"></div></div>
+</div>
   <div id="tsh" class="sheet">
     <div style="display:flex;justify-content:space-between;align-items:baseline"><span id="tshn" style="font-size:22px;font-weight:600"></span><button id="tshx" aria-label="Sulge" style="background:none;border:0;font-size:24px;color:var(--mut);cursor:pointer">×</button></div>
     <div id="tshb" style="display:flex;gap:3px;margin-top:12px"></div>
@@ -1609,6 +1651,8 @@ function renderHome(){fixExam();burnSweep();
  const r=readiness();$('rp').textContent=r+'%';$('rdays').textContent=' · '+daysLeft()+' p';
  $('rd').innerHTML=Array.from({length:20},(_,i)=>`<span class="rs ${i<Math.round(r/5)?'on':''}"></span>`).join('');
  const wl=weakList().length;
+ {const ex=(S.exh||[]).filter(e=>typeof e.p==='number'),best=ex.length?Math.max(...ex.map(e=>e.p)):null,st=(v,l,c)=>`<div class="dst"><div class="mn" style="font-size:24px;font-weight:500;${c?'color:'+c:''}">${v}</div><div style="font-size:12px;color:var(--mut)">${l}</div></div>`;
+  $('dstat').innerHTML=st(CARDS.filter(gold).length,'kuldset kaarti','var(--gold)')+st(CARDS.filter(learned).length+'<span style="font-size:14px;color:var(--mut)"> / '+CARDS.length+'</span>','õpitud')+st(fmtT(S.sec),'äpis kokku')+st(best===null?'—':best+'<span style="font-size:14px;color:var(--mut)"> / 100</span>','parim proovieksam')}
  $('tl').innerHTML=(wl>=3?`<button class="row wk" data-w="weak"><span class="wkic" aria-hidden="true">!</span><span style="font-size:14px;font-weight:600">Nõrgad kohad</span><span class="mn" style="margin-left:auto;font-size:11px;color:var(--mut);white-space:nowrap">${wl} kaarti</span><span class="chev" aria-hidden="true">›</span></button>`:'')+WEEKS.map(w=>{const dd=DIFF[w]||2,ink=[0,14,30,52][dd],gr=[0,45,72,100][dd];const k=topicBits(w),gk=Math.round(CARDS.filter(c=>c.w===w&&gold(c)).length/Math.max(1,CARDS.filter(c=>c.w===w).length)*8),bk=CARDS.some(c=>c.w===w&&burning(c)),n=CARDS.filter(c=>c.w===w).length,today=w===tw;
   return `<button class="row" data-w="${w}" ${n?'':'disabled style="opacity:.4;cursor:default"'}><span style="flex:none">${Array.from({length:8},(_,i)=>i<gk?`<span class="b gold ${bk&&i===0?'burn':''}"></span>`:`<span class="b" style="background:${i<k?`color-mix(in srgb,var(--a) ${gr}%,var(--bg1))`:`color-mix(in srgb,var(--tx) ${ink}%,transparent)`}"></span>`).join('')}</span><span style="font-size:14px;font-weight:${today?600:400};${today?'color:var(--a)':''}">${esc(TOPICS[w].n)}</span><span class="mn" style="margin-left:auto;font-size:11px;color:var(--mut);white-space:nowrap">${n?CARDS.filter(c=>c.w===w&&learned(c)).length+'/'+n:'peagi'}</span><span class="chev" aria-hidden="true">›</span></button>`}).join('');
  $('go').textContent=onlyNew?'Alusta õppimist':{e:'Alusta õppimist',m:'Alusta kordamist',d:'Alusta värskendust'}[cur.mode];
@@ -2191,6 +2235,8 @@ $('exrp').onclick=()=>{const ids=ex?ex.T.filter(t=>t.id&&(t.type==='open'?(t.sg=
 $('hbin').textContent=binText('hommik õhtu kordus',900);
 theme(cur.mode);['m','d','e'].forEach(k=>$('b'+k).classList.toggle('sel',k===cur.mode));$('art').textContent=ART[cur.mode];
 show('home');renderHome();syncLabel();if(!S.onb&&!Object.keys(S.cards).length){$('onn').placeholder='#'+myCode();$('onb').classList.add('up')}setTimeout(initCloud,0);
+document.addEventListener('click',e=>{if(innerWidth<1000)return;const up=[...document.querySelectorAll('.sheet.up')].filter(x=>x.id!=='sheet'&&x.id!=='onb');if(!up.length||up.some(x=>x.contains(e.target)))return;
+ if(e.target.closest('#rupop,#rub,#toast'))return;e.stopPropagation();e.preventDefault();up.forEach(x=>{const b=x.querySelector('button[aria-label="Sulge"]');if(b)b.click();else x.classList.remove('up')})},true);
 // ---------- klaviatuur (arvuti) ----------
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,tag=(e.target.tagName||'').toLowerCase(),typing=tag==='input'||tag==='textarea';
  const up=[...document.querySelectorAll('.sheet.up')].filter(x=>x.id!=='sheet');
