@@ -908,7 +908,7 @@ CARDS.push(
  st:['U+13080 (heks)','1·16⁴ + 3·16³ + 0·16² + 8·16 + 0','65536 + 12288 + 128 = 77952'],
  tr:'Lõks: 13080 on heksakuju, mitte kümnendarv.',why:['U+13080 heksas = 77952 kümnendis','Hieroglüüfid on ASCII-s','Kõik sümbolid mahuvad 16 bitti']},
 {id:'01-16',w:1,g:'grey'},
-{id:'01-17',w:1,q:'Mida teeb Merge sort kõigepealt?',a:'Jagab andmed umbes võrdseteks osadeks',d:['Valib pivot-elemendi','Leiab vähima elemendi','Vahetab kõrvutisi elemente'],
+{id:'01-17',w:1,q:'Mida teeb Merge sort kõigepealt?',a:'Jagab andmed umbes võrdseteks osadeks',d:['Valib pivot-elemendi ja jaotab selle järgi','Leiab vähima elemendi ja tõstab selle ette','Vahetab kõrvuti asuvaid valesid paare'],
  h:['„Jaga ja valitse": mis on esimene samm?','Merge = ühenda. Enne ühendamist peab olema, mida ühendada.'],
  ex:'Merge sort jagab listi pooleks (rekursiivselt), sorteerib pooled ja ühendab (merge) sorteeritud pooled.',
  tr:'Lõks: pivot on Quick sort, vähima leidmine Selection sort, vahetamine Bubble sort.',why:['Enne ühendamist tuleb list osadeks jagada','Merge sort algab ühendamisest','Merge sort valib kõigepealt pivoti']},
@@ -933,7 +933,7 @@ CARDS.push(
  why:['Massiivis saab aadressi otse arvutada','Lingitud list on alati sorteeritud','Massiiv võtab mälus vähem ruumi']}
 );
 CARDS.push(
-{id:'02-01',w:2,q:'Kitsas tehisintellekt on?',a:'Probleemilahenduse algoritmid, mis ei sisalda enamikku inimmõistuse võimekusest',d:['Inimtasemel üldine tehisintellekt','Tehisintellekt, mis on inimesest targem kõigis valdkondades','Ainult keelemudelid'],
+{id:'02-01',w:2,q:'Kitsas tehisintellekt on?',a:'Probleemilahenduse algoritmid, mis ei sisalda enamikku inimmõistuse võimekusest',d:['Inimtasemel üldine tehisintellekt, mis lahendab kõiki ülesandeid nagu inimene','Tehisintellekt, mis on inimesest targem kõigis valdkondades ja areneb ise','Ainult suured keelemudelid, mis on treenitud kogu interneti tekstidel'],
  h:['Narrow = kitsas: üks kindel ülesanne.','Näiteks maleprogramm, mis muud ei oska.'],
  ex:'Kitsas (narrow) AI lahendab kindlat tüüpi ülesandeid (male, pildituvastus), aga tal pole inimese üldist mõistust. Inimtasemel üldine AI on AGI.',
  tr:'Lõks: üldine AI (AGI) on vastand.',why:['See oskab ühte asja, mitte üldist mõtlemist','See on inimesest targem','See töötab ainult tekstiga']},
@@ -941,7 +941,7 @@ CARDS.push(
  h:['Talv = külm periood. Mis jahtub?','Ootused kukuvad, rahastus väheneb.'],
  ex:'AI-talv on periood, mil ülepaisutatud ootused ei täitu ning huvi ja rahastus AI vastu langevad (nt 1970. ja 1980.–90. aastad).',
  why:['Ootused ei täitunud ja rahastus kukkus','Arvutid olid talvel aeglasemad','Uurijad puhkasid']},
-{id:'02-03',w:2,q:'Mis on Turingi test?',a:'Katse, kas vestleva programmi käitumist suudetakse eristada inimese omast',d:['Test, kas programm peatub','Turingi masina kiiruse mõõtmine','Test, kas programm oskab malet mängida'],
+{id:'02-03',w:2,q:'Mis on Turingi test?',a:'Katse, kas vestleva programmi käitumist suudetakse eristada inimese omast',d:['Test, kas suvaline programm lõpuks peatub või töötab igavesti','Turingi masina kiiruse mõõtmine võrreldes tavalise protsessoriga','Test, kas programm oskab malet mängida paremini kui maailmameister'],
  h:['Turing pakkus selle 1950: „imitatsioonimäng".','Kohtunik vestleb ja proovib aru saada, kas teisel pool on masin.'],
  ex:'Turingi testis vestleb kohtunik kirjalikult nii masina kui inimesega. Kui ta ei suuda neid eristada, on masin testi läbinud.',
  tr:'Lõks: peatumisprobleem on teine Turingi tulemus.',why:['Kohtunik ei suuda masinat inimesest eristada','Masin peab lahendama matemaatikat','Masin peab peatuma']},
@@ -959,11 +959,11 @@ CARDS.push(
  h:['Kus pole selgeid reegleid, vaid palju näiteid?','Nägude genereerimine õpitakse suurest andmehulgast.'],
  ex:'Deepfake tehakse närvivõrkudega, mis õpivad suurest hulgast näidetest. Sudoku ja marsruut lahenduvad otsinguga.',
  why:['Reegleid pole, on palju näiteid','Deepfake vajab mängupuud','Deepfake on lihtne valem']},
-{id:'02-08',w:2,q:'Mis on minimax-meetod?',a:'Analüüsipuu lõpp-positsioonide hinnangute puus ülestõstmine',d:['Puu mittevajalike harude kõrvalejätmine','Juhuslike käikude simuleerimine','Närvivõrgu kaalude muutmine'],
+{id:'02-08',w:2,q:'Mis on minimax-meetod?',a:'Analüüsipuu lõpp-positsioonide hinnangute puus ülestõstmine',d:['Otsingupuu mittevajalike harude kõrvalejätmine arvutamisel','Juhuslike käikude simuleerimine kuni partii lõpuni välja','Närvivõrgu kaalude muutmine vigade põhjal tagasisuunas'],
  h:['Mina valin maksimumi, vastane miinimumi.','Lehtede hinnangud tõstetakse vaheldumisi max/min kaudu juureni.'],
  ex:'Minimax hindab puu lõpp-positsioone ja tõstab hinnangud ülespoole: oma käigul võetakse maksimum, vastase käigul miinimum.',
  tr:'Lõks: harude kõrvalejätmine on alpha-beta.',why:['Hinnangud liiguvad lehtedest juureni max/min kaudu','Minimax valib juhusliku käigu','Minimax õpib andmetest']},
-{id:'02-09',w:2,q:'Mis on alpha-beta meetod?',a:'Meetod otsingupuust mittevajalike harude kõrvalejätmiseks',d:['Lõpp-positsioonide hinnangute ülestõstmine','Närvivõrgu treenimise algoritm','Juhuslik otsing'],
+{id:'02-09',w:2,q:'Mis on alpha-beta meetod?',a:'Meetod otsingupuust mittevajalike harude kõrvalejätmiseks',d:['Lõpp-positsioonide hinnangute ülestõstmine otsingupuus','Närvivõrgu treenimise algoritm vigade tagasilevitamisega','Juhuslik otsing, mis proovib käike, kuni leiab hea käigu'],
  h:['Alpha-beta täiendab minimaxi.','Mõnda haru pole vaja vaadata, sest see ei muuda tulemust.'],
  ex:'Alpha-beta on minimaxi kiirendus: harusid, mis ei saa tulemust muuta, ei vaadata läbi (pügamine).',
  tr:'Lõks: hinnangute ülestõstmine on minimax ise.',why:['Tulemust mitte muutvaid harusid ei vaadata','See õpib vigadest','See valib harud juhuslikult']},
@@ -981,7 +981,7 @@ CARDS.push(
 {id:'02-13',w:2,q:'Kes neist on tuntud E/ACC esindaja?',a:'Andreessen',d:['Yudkowsky','Hinton','Bostrom'],
  h:['e/acc = effective accelerationism: tehnoloogia kiiremini edasi.','Ta kirjutas „The Techno-Optimist Manifesto".'],
  ex:'Marc Andreessen on e/acc ehk efektiivse akseleratsionismi tuntud esindaja. Yudkowsky, Hinton ja Bostrom hoiatavad AI riskide eest.'},
-{id:'02-14',w:2,q:'Keelemudeli peamine ülesanne tehnilises mõttes on?',a:'Ennustada järgmise sõna või tokeni tõenäosust',d:['Otsida vastus andmebaasist','Tõlkida tekst inglise keelde','Kontrollida faktide õigsust'],
+{id:'02-14',w:2,q:'Keelemudeli peamine ülesanne tehnilises mõttes on?',a:'Ennustada järgmise sõna või tokeni tõenäosust',d:['Otsida vastus internetist või andmebaasist','Tõlkida kogu tekst kõigepealt inglise keelde','Kontrollida enne vastamist faktide õigsust'],
  h:['Mida mudel treeningu ajal õpib?','Antud teksti algus: mis tuleb järgmisena?'],
  ex:'Tehniliselt ennustab keelemudel järgmise tokeni tõenäosusjaotust. Kõik muu (vastamine, tõlkimine) tuleneb sellest.',
  why:['Treeningul õpitakse järgmist tokenit ennustama','Mudel sisaldab andmebaasi','Mudel kontrollib fakte internetist']},
@@ -989,7 +989,7 @@ CARDS.push(
  h:['bi = kaks, gram = ühik.','Mitu korda järgneb sõnale A sõna B?'],
  ex:'Bigram-mudel loeb, kui tihti järgneb üks sõna teisele, ja ennustab järgmist sõna ainult eelmise sõna põhjal.',
  why:['Järgmine sõna ennustatakse eelmise sõna põhjal','Mudelis on kaks kihti','Mudel töötab kahes keeles']},
-{id:'02-16',w:2,q:'Kuidas keelemudeliga teksti genereeritakse?',a:'Leitakse üks tõenäoliselt järgnev sõna, siis järgmine jne',d:['Kogu vastus genereeritakse korraga','Vastus otsitakse treeningandmetest','Lause pannakse kokku tagant ettepoole'],
+{id:'02-16',w:2,q:'Kuidas keelemudeliga teksti genereeritakse?',a:'Leitakse üks tõenäoliselt järgnev sõna, siis järgmine jne',d:['Kogu vastus genereeritakse korraga ühe sammuna valmis','Vastus otsitakse treeningandmetest ja kopeeritakse välja','Lause pannakse kokku tagant ettepoole, viimasest sõnast'],
  h:['Mudel ennustab ühe tokeni korraga.','Uus token lisatakse sisendisse ja ennustatakse järgmine.'],
  ex:'Tekst genereeritakse samm-sammult: valitakse tõenäoline järgmine token, lisatakse see teksti ja korratakse.',
  why:['Iga uus token sõltub eelnevatest','Mudel teab kogu vastust ette','Vastus kopeeritakse treeningandmetest']},
@@ -1000,14 +1000,14 @@ CARDS.push(
  h:['Iga sõna on punkt mitmemõõtmelises ruumis.','Sarnases kontekstis esinevad sõnad on ruumis lähestikku.'],
  ex:'Sõnavektor esitab sõna arvujadana. Sõnad, mida kasutatakse sarnases kontekstis (kass ja koer), on vektorruumis lähestikku.',
  why:['Sarnase konteksti sõnad on vektoritena lähedal','Vektorid sisaldavad sõnade tähti','Vektorid on tähestiku järjekorras']},
-{id:'02-19',w:2,q:'Mis toimub zero-shot küsimuse puhul?',a:'Ühtegi näidet ei anta ette',d:['Antakse üks näide','Antakse mitu näidet','Mudel ei vasta midagi'],
+{id:'02-19',w:2,q:'Mis toimub zero-shot küsimuse puhul?',a:'Ühtegi näidet ei anta ette',d:['Antakse ette üks näide','Antakse ette mitu näidet','Mudel ei vasta mitte midagi'],
  h:['zero = null. Null mida?','Few-shot puhul antakse mõned näited, zero-shot puhul …'],
  ex:'Zero-shot: mudelile antakse ülesanne ilma näideteta. One-shot = üks näide, few-shot = mõned näited.',tr:'Lõks: „zero" ei tähenda, et mudel ei vasta.'},
 {id:'02-20',w:2,q:'Kui usaldusväärsed on keelemudeli faktiteadmised?',a:'Ei ole eriti usaldusväärsed',d:['Täiesti usaldusväärsed','Usaldusväärsemad kui Vikipeedia','Alati valed'],
  h:['Mudel ennustab tõenäolist teksti, mitte ei otsi fakte.','Hallutsinatsioon: veenev, aga vale vastus.'],
  ex:'Keelemudel genereerib tõenäolist teksti, mitte ei kontrolli fakte. Ta võib veenvalt hallutsineerida, seega fakte tuleb kontrollida.',
  tr:'Lõks: „alati valed" on ka vale: suur osa on õige, aga mitte usaldusväärselt.',why:['Mudel ennustab teksti, mitte ei kontrolli fakte','Mudel valetab meelega','Mudel teab ainult vanu fakte']},
-{id:'02-21',w:2,q:'Mis on keelemudeli peenhäälestamine?',a:'Täiendav küsimus-vastus paaride pealt õppimine',d:['Mudeli treenimine algusest peale','Mudeli riistvara kiirendamine','Mudeli vastuste käsitsi parandamine'],
+{id:'02-21',w:2,q:'Mis on keelemudeli peenhäälestamine?',a:'Täiendav küsimus-vastus paaride pealt õppimine',d:['Mudeli treenimine täiesti algusest peale uuesti','Mudeli kiirendamine võimsama riistvara abil','Mudeli valede vastuste käsitsi parandamine'],
  h:['Peen = väike täiendus juba treenitud mudelile.','Eeltreenitud mudel õpib lisaks näidetest, kuidas vastata.'],
  ex:'Peenhäälestus treenib juba eeltreenitud mudelit lisaks väiksema andmestikuga, nt küsimus-vastus paaridega, et ta käituks soovitud viisil.',
  why:['Olemasolevat mudelit täiendatakse lisanäidetega','Mudel treenitakse nullist','Muudetakse ainult riistvara']},
@@ -1042,7 +1042,7 @@ CARDS.push(
 {id:'03-07',w:3,q:'Kuidas õpib stiimulõppes agent?',a:'Tegutsema katse-eksituse meetodil',d:['Märgistatud näidetest','Andmeid rühmitades','Inimese käitumist täpselt kopeerides'],
  h:['Agent saab tegevuste eest tasu või karistuse.','Proovib, näeb tulemust, kohandab.'],
  ex:'Stiimulõppes (reinforcement learning) tegutseb agent keskkonnas katse-eksituse meetodil ja õpib tasu maksimeerima.'},
-{id:'03-08',w:3,q:'Milline on HTTP 1.1 sõnumi ülesehitus?',a:'Päis koosneb tekstiridadest, sisu eraldab tühi rida',d:['Päis on kahendkujul, sisu tekstina','Päis ja sisu on JSON-objektid','Sõnumil pole päist, ainult sisu'],
+{id:'03-08',w:3,q:'Milline on HTTP 1.1 sõnumi ülesehitus?',a:'Päis koosneb tekstiridadest, sisu eraldab tühi rida',d:['Päis on kahendkujul ja sisu järgneb tekstina','Päis ja sisu on üks ühine JSON-objekt komadega','Sõnumil pole päist, saadetakse ainult lehe sisu'],
  c:'GET / HTTP/1.1\nHost: taltech.ee\nAccept: text/html\n\n',fn:'paring.http',
  h:['Vaata koodiakent: mis eraldab päist ja sisu?','Iga päis on eraldi rida „Nimi: väärtus".'],
  ex:'HTTP/1.1 päis on tekstiread (nt „GET / HTTP/1.1", „Host: …"); päise lõppu märgib tühi rida, mille järel tuleb sisu.',tr:'Kahendkujul päis on HTTP/2.'},
@@ -1053,10 +1053,10 @@ CARDS.push(
  h:['Struktuur ja sisu, mitte kujundus.','HyperText Markup Language.'],ex:'HTML kirjeldab lehe struktuuri ja sisu, CSS kujundust ja JavaScript käitumist.'},
 {id:'03-11',w:3,q:'Mis on CSS?',a:'Veebilehtede kujunduskeel',d:['Veebilehtede programmeerimiskeel','Andmete esitamise formaat','Andmebaasi päringukeel'],
  h:['Cascading Style Sheets.','Värvid, fondid, paigutus.'],ex:'CSS määrab, kuidas HTML-elemendid välja näevad: värvid, fondid, paigutus.'},
-{id:'03-12',w:3,q:'Mis on JavaScript?',a:'Brauseris töötav veebilehtede programmeerimiskeel',d:['Java keele lihtsustatud versioon','Veebilehtede kujunduskeel','Serveri andmebaasisüsteem'],
+{id:'03-12',w:3,q:'Mis on JavaScript?',a:'Brauseris töötav veebilehtede programmeerimiskeel',d:['Java keele lihtsustatud versioon serverite jaoks','Veebilehtede kujunduskeel värvide ja fontide jaoks','Serveris töötav andmebaasisüsteem päringute jaoks'],
  h:['Kus see kood tavaliselt käivitub?','See teeb lehe interaktiivseks.'],
  ex:'JavaScript on programmeerimiskeel, mis töötab brauseris ja teeb lehe interaktiivseks (tänapäeval ka serveris, nt Node.js).',tr:'Lõks: JavaScriptil pole Javaga peale nime suurt pistmist.'},
-{id:'03-13',w:3,q:'Milleks on AJAX?',a:'Veebilehe osade uuendamiseks ilma tervet lehte uuesti laadimata',d:['Veebilehe kujundamiseks','Andmebaasi varundamiseks','Kogu lehe kiiremaks uuesti laadimiseks'],
+{id:'03-13',w:3,q:'Milleks on AJAX?',a:'Veebilehe osade uuendamiseks ilma tervet lehte uuesti laadimata',d:['Veebilehe kujundamiseks värvide, fontide ja paigutusega','Serveri andmebaasi varundamiseks teise arvutisse üle võrgu','Kogu lehe kiiremaks uuesti laadimiseks iga klõpsu järel'],
  h:['Asynchronous JavaScript and XML.','Näiteks uued kirjad ilmuvad Gmailis lehte värskendamata.'],
  ex:'AJAX laeb taustal andmeid serverist ja uuendab ainult osa lehest, ilma kogu lehte uuesti laadimata.'},
 {id:'03-14',w:3,q:'Mis on JSON?',a:'Andmete esitamise formaat',d:['Programmeerimiskeel','Andmebaasisüsteem','Veebilehtede kujunduskeel'],c:'{"nimi": "Mari",\n "vanus": 20,\n "ained": ["IT", "matemaatika"]}',fn:'andmed.json',
@@ -1065,7 +1065,7 @@ CARDS.push(
 {id:'03-15',w:3,q:'Mis on SPA (single page application)?',a:'Iseennast JavaScriptiga muutev veebileht',d:['Ühest HTML-failist koosnev staatiline leht','Ainult serveris töötav rakendus','Leht ilma JavaScriptita'],
  h:['Leht ei laadi end uuesti.','Sisu muudab JavaScript kohapeal.'],
  ex:'SPA laeb ühe lehe ja edasi muudab JavaScript sisu kohapeal (nt Gmail), selle asemel et iga kord uus leht laadida.',tr:'Lõks: „single page" ei tähenda staatilist ühe faili lehte.'},
-{id:'03-16',w:3,q:'Milleks on curl?',a:'Andmete liigutamiseks üle interneti',d:['Koodi kompileerimiseks','Failide pakkimiseks','Programmide versioonihalduseks'],c:'$ curl https://taltech.ee',fn:'terminal',
+{id:'03-16',w:3,q:'Milleks on curl?',a:'Andmete liigutamiseks üle interneti',d:['Programmikoodi kompileerimiseks','Failide kokkupakkimiseks arhiivi','Programmide versioonihalduseks'],c:'$ curl https://taltech.ee',fn:'terminal',
  h:['Käsurea tööriist, mis räägib URL-idega.','curl https://… laeb lehe alla.'],
  ex:'curl on käsurea tööriist andmete saatmiseks ja vastuvõtmiseks URL-ide kaudu (HTTP, FTP jne).'}
 );
@@ -1078,7 +1078,7 @@ CARDS.push(
 {id:'04-03',w:4,q:'Mida ütleb deklaratiivne SQL päring?',a:'Milliseid andmeid tuleb leida',d:['Kuidas andmeid samm-sammult leida','Millises järjekorras tabeleid lugeda','Kuhu andmed salvestada'],
  h:['Deklaratiivne = kirjeldav.','Ütled MIDA, mitte KUIDAS.'],ex:'Deklaratiivne päring kirjeldab, mida soovitakse; kuidas see leida, otsustab andmebaasisüsteem.',
  why:['Süsteem otsustab ise, kuidas leida','Programmeerija kirjutab algoritmi','SQL on imperatiivne keel']},
-{id:'04-04',w:4,q:'Mis on deklaratiivse päringu eelis?',a:'Süsteem saab kasutada statistikat baasi kohta',d:['Päringud on alati lühemad','Tabeleid pole vaja','Programmeerija kontrollib iga sammu'],
+{id:'04-04',w:4,q:'Mis on deklaratiivse päringu eelis?',a:'Süsteem saab kasutada statistikat baasi kohta',d:['Päringud on alati lühemad ja loetavamad','Tabeleid pole päringu jaoks üldse vaja','Programmeerija kontrollib ise iga sammu'],
  h:['Kui sina ei ütle, kuidas, saab keegi teine valida parima viisi.','Päringuoptimeerija teab, kui suured tabelid on.'],
  ex:'Kuna päring ütleb ainult mida, saab süsteemi optimeerija valida parima täitmisplaani, kasutades statistikat (tabelite suurus, indeksid).',
  why:['Optimeerija valib plaani statistika põhjal','Päringud on alati lühemad','Indekseid pole vaja']},
@@ -1121,7 +1121,7 @@ CARDS.push(
  h:['* tähendab „mistahes sümbol".','r = right, l = left.'],
  ex:'„0 * 0 r 0": olekus 0, mistahes sümboli (*) korral kirjuta 0, liigu paremale (r) ja jää olekusse 0.',
  tr:'Lõks: kolmas väli on kirjutatav sümbol, neljas suund.'},
-{id:'05-11',w:5,q:'Mis on CMOS?',a:'Transistoride kasutamine komplementaarsete P/N paaridena',d:['Ühe transistoriga loogikaelement','Magnetmälu tüüp','Elektronlampidega loogika'],
+{id:'05-11',w:5,q:'Mis on CMOS?',a:'Transistoride kasutamine komplementaarsete P/N paaridena',d:['Loogikaelement, mis on ehitatud ainult ühest transistorist','Magnetmälu tüüp, kus bitid on salvestatud väikestes rõngastes','Elektronlampidel põhinev loogika esimestes arvutites'],
  h:['C = Complementary.','Igas elemendis on P- ja N-tüüpi transistor paaris.'],
  ex:'CMOS (Complementary Metal-Oxide-Semiconductor) kasutab P- ja N-tüüpi transistore paaridena, nii et puhkeolekus voolab väga vähe voolu.'},
 {id:'05-12',w:5,g:'combo'},
@@ -1130,7 +1130,7 @@ CARDS.push(
  ex:'Kahe 4-bitise arvu summa võib vajada 5 bitti. Kõige vasakpoolsem väljund on ülekanne (carry), mis näitab ületäitumist.'},
 {id:'05-14',w:5,g:'add4'},
 {id:'05-15',w:5,g:'sub4'},
-{id:'05-16',w:5,q:'Milleks on R-S latch’i vasakpoolne alumine sisend?',a:'Tagasiside ahela katkestamiseks',d:['Mälu sisu lugemiseks','Toitepinge andmiseks','Taktsignaali jaoks'],
+{id:'05-16',w:5,q:'Milleks on R-S latch’i vasakpoolne alumine sisend?',a:'Tagasiside ahela katkestamiseks',d:['Mälus hoitava biti väljalugemiseks','Toitepinge andmiseks kogu skeemile','Taktsignaali edastamiseks skeemile'],
  h:['Latch hoiab olekut tagasiside abil.','Et olekut muuta, tuleb tagasiside katkestada.'],
  ex:'R-S latch hoiab bitti tagasisideahela abil. See sisend katkestab tagasiside, et latch’i olekut muuta (nt nullida).'},
 {id:'05-17',w:5,q:'Mis on Binary Count skeemi parempoolse ülemise juhtme väärtus?',a:'1',d:['0','2','Määramata'],chk:1,
@@ -1225,7 +1225,7 @@ CARDS.push(
  h:['Suure arvu juures jääb ujukomas murdosale vähe bitte.','Tulemus on peaaegu 2310000000001.8, aga mitte täpselt.'],
  ex:'Suure arvu korral jääb 64-bitises ujukomaarvus murdosa jaoks vähe täpsust, seega tekib ümardusviga: tulemus on 2310000000001.8003, mitte täpselt …1.8.',
  why:['Suure arvu murdosa jaoks jääb vähe bitte','Python ümardab alati täisarvuks','Python trükib kahendkujul']},
-{id:'07-16',w:7,q:'Mismoodi märgitakse C keele stringides stringilõpp?',a:'Arvuga 0',d:['Programmeerija peab ise teadma','Stringidel on alati fikseeritud pikkus','Pikkuse-arvuga stringi ees'],
+{id:'07-16',w:7,q:'Mismoodi märgitakse C keele stringides stringilõpp?',a:'Arvuga 0',d:['Tühikuga','Pikkusega ees','Ei märgitagi'],
  h:['Null-terminated string.','Sümbol \\0.'],ex:'C string lõpeb nullbaidiga (\'\\0\'). Pikkust eraldi ei hoita, seega strlen peab stringi läbi lugema.',tr:'Lõks: pikkus stringi ees on Pythoni (ja Pascali) viis.'},
 {id:'07-17',w:7,q:'Mismoodi märgitakse Pythoni keele stringides stringilõpp?',a:'Pikkuse-arvuga stringi ees',d:['Stringidel on alati fikseeritud pikkus','Programmeerija peab ise teadma','Arvuga 0'],
  h:['Pythonis on len(s) väga kiire.','String võib sisaldada ka nullbaiti.'],ex:'Pythoni stringiobjekt hoiab pikkust eraldi väljana, seega lõpumärki pole vaja ja len(s) on kohe teada.',tr:'Lõks: nullbaidiga lõpetab C.'},
@@ -1257,7 +1257,7 @@ CARDS.push(
 {id:'08-07',w:8,q:'Mis on TCP ja UDP põhierinevus?',a:'TCP tekitab näilise kanali, UDP on lihtsalt üksikpakettide hulk',d:['UDP tekitab näilise kanali, TCP on lihtsalt üksikpakettide hulk','UDP paketid on reeglina TCP pakettide sees','TCP paketid on reeglina UDP pakettide sees'],
  h:['Kumb tagab järjekorra ja kohalejõudmise?','UDP: saada ja unusta.'],ex:'TCP loob ühenduse, nummerdab ja kinnitab paketid ning saadab kadunud uuesti: tekib usaldusväärne kanal. UDP saadab lihtsalt üksikuid pakette.',
  tr:'Lõks: vastupidine sõnastus on vale.',why:['TCP kinnitab ja järjestab pakette','UDP on usaldusväärsem','TCP on UDP sees']},
-{id:'08-08',w:8,q:'Milleks on arvutis virtuaalsed ühenduspordid?',a:'Port ütleb, millise programmi kätte tuleb laekunud paketid saata',d:['Pakettide ühendamiseks ja kontrollimiseks','Turvalisuse jaoks','Portatiivsuse saavutamiseks'],
+{id:'08-08',w:8,q:'Milleks on arvutis virtuaalsed ühenduspordid?',a:'Port ütleb, millise programmi kätte tuleb laekunud paketid saata',d:['Port ühendab paketid ja kontrollib, kas kõik andmed jõudsid kohale','Port määrab, millise krüpteeringuga pakett turvaliseks tehakse','Port näitab, millise võrgukaardi kaudu pakett arvutist lahkub'],
  h:['IP-aadress viib arvutini. Mis viib programmini?','Port 80 = veebiserver, 22 = SSH.'],ex:'IP-aadress määrab arvuti, port aga programmi selles arvutis (nt 443 veebiserver).'},
 {id:'08-09',w:8,q:'Mis on IP paketi maksimaalpikkus IP päise kogupikkuse välja järgi?',a:'64 kilobaiti',d:['16 bitti','256 megabaiti','1 megabait','1 kilobait'],
  h:['Kogupikkuse väli on 16-bitine.','2¹⁶ = 65 536'],ex:'Kogupikkuse väli on 16 bitti, seega maksimaalne pakett on 65 535 baiti ehk umbes 64 KB.',tr:'Lõks: 16 bitti on välja pikkus, mitte paketi pikkus.'},
@@ -1301,7 +1301,7 @@ CARDS.push(
  h:['XNU = Mach + …','Berkeley.'],ex:'macOS-i tuum XNU koosneb Mach mikrotuumast ja suurest osast BSD Unixist.',tr:'Lõks: Aqua on macOS-i kasutajaliides, mitte tuum.'},
 {id:'10-06',w:10,q:'Mis trikiga töötab ühel protsessoril mitu programmi „paralleelselt"?',a:'Programmidele antakse kordamööda natuke aega',d:['Järgmist programmi täidetakse, kui eelmine valmis saab','Programmid pannakse ühe suurema programmi sisse','Peale ühe programmi ootavad teised alati sisend/väljundi taga'],
  h:['Ajajaotus (time slicing).','Vahetus toimub nii kiiresti, et tundub samaaegne.'],ex:'Planeerija annab igale protsessile väikese ajalõigu ja vahetab neid kiiresti: tekib paralleelsuse illusioon.',why:['Kiire vaheldumine näib paralleelsena','Programmid käivad päriselt samal ajal','Programmid liidetakse kokku']},
-{id:'10-07',w:10,q:'Mis juhtub programmi registrisisudega interrupti korral?',a:'Salvestatakse ajutiselt mällu, et pärast uuesti laadida',d:['Nende väärtus arvutatakse pärast uuesti','Registrid on niikuinii cache’is alles','Registrid salvestatakse ajutiselt kõvakettale','Registrisisude salvestamine ei ole oluline'],
+{id:'10-07',w:10,q:'Mis juhtub programmi registrisisudega interrupti korral?',a:'Salvestatakse ajutiselt mällu, et pärast uuesti laadida',d:['Nende väärtus arvutatakse pärast uuesti välja','Registrid jäävad niikuinii cache’isse alles','Registrid salvestatakse ajutiselt kõvakettale','Registrisisude salvestamine ei ole üldse oluline'],
  h:['Katkestuse käsitleja kasutab samu registreid.','Pärast katkestust peab programm jätkama täpselt samast kohast.'],ex:'Katkestuse ajal salvestatakse registrid mällu (pinusse) ja taastatakse hiljem, et programm jätkaks, nagu midagi poleks juhtunud.',tr:'Lõks: kõvaketas oleks selleks liiga aeglane.'},
 {id:'10-08',w:10,q:'Mis tähendab, et protsess on runnable?',a:'Ootab, et scheduler annaks ajasloti',d:['Loader on valmis teda käivitama','Kompileerimine õnnestus ilma vigadeta','Ootab, et välisseade vastaks','Töötab hetkel protsessoril'],
  h:['Olekud: running, runnable, blocked.','Valmis tööks, aga protsessor on hõivatud.'],ex:'Runnable protsess on töövalmis ja ootab ainult protsessori aega. Running töötab praegu, blocked ootab sisendit/väljundit.',tr:'Lõks: „töötab hetkel" on running, „ootab seadet" on blocked.'},
@@ -1311,11 +1311,11 @@ CARDS.push(
  h:['Rakendus koos sõltuvustega ühes pakis.','Jagab hosti tuuma, erinevalt virtuaalmasinast.'],ex:'Docker käivitab rakendusi konteinerites: isoleeritud keskkondades, mis jagavad hosti tuuma.',tr:'Lõks: virtuaalmasin emuleerib tervet arvutit, konteiner mitte.'},
 {id:'10-11',w:10,q:'Arvuti suudab otse täita …',a:'Masinkoodi',d:['SQL-i','Assemblerit','HTML-i','C koodi','Pythonit'],
  h:['Protsessor mõistab ainult bitijadasid.','Assembler tuleb ka enne tõlkida.'],ex:'Protsessor täidab otse ainult masinkoodi. Assembler, C ja muud keeled tuleb enne tõlkida või interpreteerida.',tr:'Lõks: assembler on masinkoodi tekstikuju, mitte masinkood ise.'},
-{id:'10-12',w:10,q:'Milles seisneb interpreteerimine?',a:'Programmi täidetakse rida-realt, nagu ta on antud',d:['Programm teisendatakse masinkoodi','Kontrollitakse programmi korrektsust','Programmist püütakse tervikuna aru saada'],
+{id:'10-12',w:10,q:'Milles seisneb interpreteerimine?',a:'Programmi täidetakse rida-realt, nagu ta on antud',d:['Kogu programm teisendatakse enne masinkoodi','Kontrollitakse ainult programmi korrektsust','Programmist püütakse tervikuna korraga aru saada'],
  h:['Interpretaator loeb ja täidab kohe.','Pythoni klassikaline viis.'],ex:'Interpretaator loeb programmi ja täidab seda jooksvalt, ilma eelnevalt masinkoodiks teisendamata.',tr:'Lõks: masinkoodi teisendamine on kompileerimine.'},
 {id:'10-13',w:10,q:'Milles seisneb kompileerimine?',a:'Programm teisendatakse masinkoodi',d:['Programmi täidetakse rida-realt, nagu ta on antud','Kontrollitakse programmi korrektsust','Programmist püütakse tervikuna aru saada'],
  h:['Kompilaator tõlgib enne käivitamist.','C → masinkood.'],ex:'Kompilaator tõlgib kogu programmi enne käivitamist masinkoodiks (või vahekoodiks).',tr:'Lõks: rida-realt täitmine on interpreteerimine.'},
-{id:'10-14',w:10,q:'Kompileeritud, täitmiseks valmis programm on …',a:'Data loaderi jaoks koos masinkoodiga',d:['Assemblerprogramm','Linkur','C programm koos kompilaatoriga','Masinkood','Vahekood'],chk:1,
+{id:'10-14',w:10,q:'Kompileeritud, täitmiseks valmis programm on …',a:'Data loaderi jaoks koos masinkoodiga',d:['Assemblerprogramm koos assembleriga','Linkur koos kõigi teekidega','C programm koos kompilaatoriga','Ainult puhas masinkood failis','Java vahekood virtuaalmasinale'],chk:1,
  h:['Käivitatav fail sisaldab rohkemat kui ainult käske.','Loader vajab infot, kuhu mida laadida.'],
  ex:'Käivitatav fail sisaldab masinkoodi ja andmeid/metainfot loaderi jaoks (sektsioonid, aadressid, teegid). Kontrolli kursuse täpset sõnastust.',tr:'Lõks: „masinkood" on peaaegu õige, aga fail sisaldab ka loaderi infot.'},
 {id:'10-15',w:10,q:'Mis sorti keel on HTML?',a:'Kujunduskeel',d:['Andmekirjelduskeel','Programmeerimiskeel','Loogikakeel','Päringukeel','Inimkeel'],
@@ -1378,11 +1378,11 @@ CARDS.push(
  h:['Stallmani kuulus lause: „free as in …, not as in …"','Vabadus, mitte hind.'],ex:'„Free as in free speech, not as in free beer": vabatarkvara tähendab vabadust, mitte tasuta hinda.',tr:'Lõks: free beer = tasuta, see on vastupidine näide.'}
 );
 CARDS.push(
-{id:'12-01',w:12,q:'Kas rekursiooni kasutava programmi saab alati ümber kirjutada mitterekursiivseks?',a:'Jah, teoorias on rekursioon sama võimas kui iteratsioon',d:['Pythonis saab, aga Javascriptis mitte','Vahel saab, vahel mitte','Ei, rekursioon on võimsam kui iteratsioon','Enamasti ei saa, kuid vahel siiski'],al:['jah'],
+{id:'12-01',w:12,q:'Kas rekursiooni kasutava programmi saab alati ümber kirjutada mitterekursiivseks?',a:'Jah, teoorias on rekursioon sama võimas kui iteratsioon',d:['Pythonis saab alati, aga Javascriptis mitte kunagi','Vahel saab, vahel mitte, sõltub konkreetsest ülesandest','Ei, teoorias on rekursioon võimsam kui iteratsioon','Enamasti ei saa, kuid mõnel erijuhul siiski õnnestub'],al:['jah'],
  h:['Kus hoitakse rekursiivsete kutsete olekut?','Kutsepinu saab ka ise teha: oma stack + tsükkel.'],
  ex:'Rekursiivne kutse jätab oleku kutsepinusse. Sama pinu saab programmis ise hallata ja kasutada tsüklit, seega saab rekursiooni alati asendada iteratsiooniga.',
  tr:'Keel ei loe: nii Python kui JavaScript on Turingi-täielikud.',why:['Kutsepinu saab tsükli ja oma pinuga ise hallata','Kompilaator teisendab rekursiooni alati automaatselt','Rekursioon on lihtsalt kiirem tsükkel']},
-{id:'12-02',w:12,q:'Kas iteratsiooni (tsükleid) kasutava programmi saab alati ümber kirjutada rekursiivseks?',a:'Jah, teoorias on rekursioon sama võimas kui iteratsioon',d:['Ei, iteratsioon on võimsam kui rekursioon','Vahel saab, vahel mitte','Enamasti ei saa, kuid vahel siiski','Pythonis saab, aga Javascriptis mitte'],al:['jah'],
+{id:'12-02',w:12,q:'Kas iteratsiooni (tsükleid) kasutava programmi saab alati ümber kirjutada rekursiivseks?',a:'Jah, teoorias on rekursioon sama võimas kui iteratsioon',d:['Ei, teoorias on iteratsioon võimsam kui rekursioon','Vahel saab, vahel mitte, sõltub konkreetsest ülesandest','Enamasti ei saa, kuid mõnel erijuhul siiski õnnestub','Pythonis saab alati, aga Javascriptis mitte kunagi'],al:['jah'],
  h:['Mõtle, mida tsükkel igal sammul teeb.','Tsükli keha + tingimus = funktsioon, mis kutsub iseennast.'],
  ex:'Iga tsükli saab kirjutada funktsiooniks, mis teeb ühe sammu ja kutsub end uuesti, kuni tingimus kehtib. Rekursioon ja iteratsioon on võrdselt võimsad.',
  tr:'Sama vastus kui vastupidises küsimuses: suund ei muuda midagi.',why:['Tsükli samm + tingimus = funktsioon, mis kutsub end ise','Rekursioon on alati kiirem','Ainult funktsionaalsed keeled lubavad seda']},
@@ -1425,7 +1425,7 @@ CARDS.push(
  h:['Mis juhtub, kui võtta hulga kõik alamhulgad?','Cantori teoreem: |P(X)| > |X| iga hulga X korral.'],
  ex:'Cantori teoreemi järgi on hulga X kõigi alamhulkade hulk P(X) alati võimsam kui X. Seega on lõpmatusi lõpmatult palju ja suurimat ei ole.',
  tr:'Lõpmatusel pole ülemist piiri.',why:['Cantori teoreem: P(X) on alati võimsam kui X','Lõpmatus pluss üks on suurem lõpmatus','Igal hulgal on täpselt kaks alamhulka']},
-{id:'12-15',w:12,q:'Kuidas tõestada, et peatumisprobleem on mittelahenduv?',a:'Konstrueerime programmi, mille peatumine viib paradoksini',d:['Proovime kõik variandid läbi ja saamegi teada','Peatumisprobleem on tegelikult lahenduv','See ei olegi tõestatav'],
+{id:'12-15',w:12,q:'Kuidas tõestada, et peatumisprobleem on mittelahenduv?',a:'Konstrueerime programmi, mille peatumine viib paradoksini',d:['Proovime kõik variandid läbi ja saamegi teada','Näitame, et peatumisprobleem on tegelikult lahenduv','Seda ei saagi tõestada, see on lihtsalt kokkulepe'],
  h:['Oleta, et programm H(P) ütleb alati, kas P peatub.','Tee programm, mis teeb vastupidi sellele, mida H tema kohta ütleb.'],
  ex:'Vastuväiteline tõestus: kui H otsustaks peatumist, saaks teha programmi D, mis peatub täpselt siis, kui H ütleb, et D ei peatu. Tekib paradoks, seega sellist H-d olla ei saa.',
  tr:'Läbiproovimine ei tööta: programm võib töötada lõpmatult ja me ei tea, millal oodata lõpetada.',why:['Oletus H olemasolust viib vastuoluni','Programme on liiga palju läbiproovimiseks','Turing proovis kõik programmid läbi']},
@@ -1445,7 +1445,7 @@ CARDS.push(
 );
 CARDS.push(
 {"id": "13-01", "w": 11, "q": "Nimeta vähemalt kaks müüti Ron Garreti artiklist \"Top ten geek business myths\".", "a": "• Geniaalne idee teeb sind rikkaks\n• Kui sa selle ehitad, siis nad tulevad (if you build it they will come)\n• Keegi varastab su idee, kui sa seda ei kaitse\n• See, mida sina arvad, on oluline\n• Finantsmudelid on mõttetud\n• Oluline on, mida sa tead, mitte keda sa tead\n• Doktorikraad (PhD) loeb midagi\n• Firma alustamiseks on vaja 5 miljonit\n• Idee on äriplaani kõige tähtsam osa\n• Konkurentide puudumine on hea\n• Pärast börsile minekut (IPO) olen õnnelik", "open": true, "slot": 10, "src": 13},
-{"id": "13-02", "w": 11, "q": "Mida ütleb \"Top ten geek business myths\" geniaalse idee kohta?", "a": "Geniaalne idee pole edukaks äriks vajalik ega piisav", "d": ["Geniaalne idee on edu ainus tingimus", "Idee tuleb kõigepealt patenteerida", "Ilma geniaalse ideeta ei saa raha kaasata"], "h": ["Mõtle, mida loengus/artiklis rõhutati.", "Välista variandid, mis on selgelt teisest teemast."], "src": 13},
+{"id": "13-02", "w": 11, "q": "Mida ütleb \"Top ten geek business myths\" geniaalse idee kohta?", "a": "Geniaalne idee pole edukaks äriks vajalik ega piisav", "d": ["Geniaalne idee on eduka äri kõige olulisem tingimus", "Idee tuleb kõigepealt patenteerida, alles siis müüa", "Ilma geniaalse ideeta ei saa investoritelt raha"], "h": ["Mõtle, mida loengus/artiklis rõhutati.", "Välista variandid, mis on selgelt teisest teemast."], "src": 13},
 {"id": "13-03", "w": 11, "q": "Miks on konkurentide puudumine Garreti järgi pigem halb märk?", "a": "Tõenäoliselt pole sellel tootel turgu", "d": ["Konkurendid varastavad idee", "Monopol on keelatud", "Investorid nõuavad vähemalt kolme konkurenti"], "h": ["Mõtle, mida loengus/artiklis rõhutati.", "Välista variandid, mis on selgelt teisest teemast."], "src": 13},
 {"id": "13-04", "w": 11, "q": "Mis on Paul Grahami essee \"How to start a startup\" järgi edukaks startupiks vaja? Nimeta vähemalt kaks asja.", "a": "• Hakka pihta heade inimestega (good people) — tugevad, nutikad tegijad meeskonnas\n• Tee midagi, mida kliendid päriselt tahavad (make something customers actually want)\n• Kuluta võimalikult vähe raha (spend as little money as possible)", "open": true, "slot": 10, "src": 13},
 {"id": "13-05", "w": 11, "q": "Mida räägib Paul Graham essees \"Great hackers\" heade programmeerijate (häkkerite) kohta?", "a": "• Head häkkerid on mitu korda (isegi kuni 100×) produktiivsemad kui keskmised\n• Neid motiveerivad huvitavad probleemid ja head tööriistad (nt Python, mitte kohustuslik Java)\n• Nad tahavad töötada teiste heade häkkeritega ja vabalt, ilma bürokraatiata\n• Igavat tööd ja halbu tööriistu nad väldivad; nad koonduvad teatud kohtadesse (nt Silicon Valley)", "open": true, "slot": 10, "src": 13},
@@ -1519,7 +1519,7 @@ CARDS.push(
 {"id": "14-73", "w": 12, "q": "Kas iga põhjalikult kirjeldatud matemaatilist probleemi saab lahendada algoritmiga? Kui jah, põhjenda; kui ei, too näide.", "a": "• Ei\n• Näide: peatumisprobleem — pole algoritmi, mis iga programmi ja sisendi kohta ütleks, kas programm peatub (Turing 1936)\n• Põhjendus: kui selline algoritm H oleks, saaks teha programmi D, mis teeb vastupidist sellele, mida H enda kohta ütleb → vastuolu\n• Ka: algoritme on loenduvalt palju, probleeme mitteloenduvalt", "open": true, "slot": 8, "src": 14},
 {"id": "14-74", "w": 12, "q": "Too näide rekursiivsest funktsioonist. Kas sinu funktsioon on peatuv või mitte?", "a": "• Näide: fakt(0) = 1; fakt(n) = n * fakt(n-1)\n• Peatub iga n ≥ 0 korral, sest n väheneb iga kutsega ja jõuab baasjuhuni 0\n• Negatiivse n korral ei peatuks (läheks lõpmatult)\n• Mittepeatuv näide: f(n) = f(n+1)", "open": true, "slot": 8, "src": 14},
 {"id": "14-75", "w": 12, "q": "Mis on avaldise map(fakt,[3,5,0]) väärtus?", "a": "[6,120,1]", "d": ["[6,120,0]", "[3,5,0]", "[6,24,1]"], "c": "fakt(0) = 1\nfakt(x) = x*fakt(x-1)\nmap(f,[]) = []\nmap(f,[h|t]) = [f(h) | map(f,t)]", "slot": 9, "noRec": true, "h": ["Mõtle, mida loengus/artiklis rõhutati.", "Välista variandid, mis on selgelt teisest teemast."], "src": 14},
-{"id": "14-76", "w": 5, "q": "Mis programmeerimiskeeles see programm on kirjutatud ja mida ta teeb?", "a": "Assembler (xComputer); loendab mälupesas 12 lõputult ülespoole", "d": ["C; trükib arvud 1..12", "Lisp; arvutab faktoriaali", "Python; loeb 12 korda"], "c": "       LOD-C 1\n       STO 12\nloop:  LOD 12\n       INC\n       STO 12\n       JMP loop", "slot": 9, "noRec": true, "h": ["Mõtle, mida loengus/artiklis rõhutati.", "Välista variandid, mis on selgelt teisest teemast."], "src": 14});
+{"id": "14-76", "w": 5, "q": "Mis programmeerimiskeeles see programm on kirjutatud ja mida ta teeb?", "a": "Assembler (xComputer); loendab mälupesas 12 lõputult ülespoole", "d": ["C (gcc); trükib ekraanile arvud 1 kuni 12 ja lõpetab töö", "Lisp (Scheme); arvutab rekursiivselt arvu 12 faktoriaali", "Python 3; loeb sisendist 12 arvu ja liidab need kõik kokku"], "c": "       LOD-C 1\n       STO 12\nloop:  LOD 12\n       INC\n       STO 12\n       JMP loop", "slot": 9, "noRec": true, "h": ["Mõtle, mida loengus/artiklis rõhutati.", "Välista variandid, mis on selgelt teisest teemast."], "src": 14});
 CARDS.push(
 {"id": "15-01", "w": 10, "q": "Mis programmeerimiskeeles see programm on kirjutatud?", "c": "(defun fact (n)\n  (if (= n 0)\n      1\n      (* n (fact (- n 1)))))", "a": "Lisp", "d": ["Haskell", "Lambda-arvutus", "Prolog", "Cobol", "Modula-2", "Pascal"], "slot": 9, "noRec": true, "h": ["Vaata võtmesõnu ja sulge.", "Mõtle, mis on keelele kõige iseloomulikum (sulud, :=, def, :- jne)."], "src": 15},
 {"id": "15-02", "w": 10, "q": "Mis programmeerimiskeeles see programm on kirjutatud?", "c": "IDENTIFICATION DIVISION.\nPROGRAM-ID. HELLO.\nPROCEDURE DIVISION.\n    DISPLAY \"TERE MAAILM\".\n    STOP RUN.", "a": "Cobol", "d": ["Fortran", "SQL", "BASIC", "Lisp", "Prolog", "Modula-2"], "slot": 9, "noRec": true, "h": ["Vaata võtmesõnu ja sulge.", "Mõtle, mis on keelele kõige iseloomulikum (sulud, :=, def, :- jne)."], "src": 15},
@@ -1745,6 +1745,8 @@ function prog(){const n=ses.q.length,k=Math.min(ses.i,n);$('qn').textContent=Mat
  $('prog').innerHTML=Array.from({length:n},(_,j)=>`<div class="seg ${ses.res[j]?'r-'+ses.res[j]:''} ${ses.rg&&ses.rg[j]?'r-gold':''} ${j===k?'cur':''}"></div>`).join('');$('prog').style.gap=n>18?'2px':'3px';return;
  $('prog').innerHTML=Array.from({length:segs},(_,j)=>{const f=Math.floor(k*segs/n);return`<div class="seg ${j<f?'on':''} ${j===f?'cur':''}"></div>`}).join('')}
 
+// valib eksitajad, mille pikkus on õige vastuse lähedal (et vastust ei tunneks ära pikkuse järgi)
+function lenPick(pool,a,n){const al=String(a).length,c=shuf(pool).sort((x,y)=>Math.abs(String(x).length-al)-Math.abs(String(y).length-al));return shuf(c.slice(0,Math.max(n,Math.min(c.length,n+1)))).slice(0,n)}
 function build(card){
  const s=cs(card.id);let o,p=null,trap=false;
  if(card.g){const g=G[card.g];trap=!!s.last&&s.s>=2&&Math.random()<.5;const cj=JSON.stringify(g.canon());p=trap?g.tweak(s.last):g.init();for(let t=0;t<6&&!trap&&JSON.stringify(p)===cj;t++)p=g.init();o=Object.assign({},card,g.make(p,false))}else o=Object.assign({},card);
@@ -1769,7 +1771,7 @@ function build(card){
  o.mode=mode;
  if(o.easy){const bad=s.bad||[],dd=o.d.filter(x=>String(x)!==String(o.a)),cand=dd.filter(x=>!bad.includes(x));o.opts=shuf([o.a,pick(cand.length?cand:dd)]);o.al=o.al||[];return o}
  if(mode==='tf'){const t=Math.random()<.5;o.stmt=t?o.a:pick(pool);o.real=o.a;o.a=t?'Õige':'Vale';o.opts=['Õige','Vale'];o.al=[]}
- else o.opts=shuf([o.a,...shuf(pool).slice(0,3)]);
+ else o.opts=shuf([o.a,...lenPick(pool,o.a,3)]);
  return o}
 
 function next(){
