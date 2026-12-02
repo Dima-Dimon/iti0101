@@ -1596,7 +1596,7 @@ let lastAct=Date.now(),secAcc=0;
 ['pointerdown','keydown','touchstart','wheel'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
 setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastAct<90e3){S.sec=(S.sec||0)+5;secAcc+=5;if(secAcc>=60){secAcc=0;save()}}},5000);
 const fmtT=s=>{s=s||0;const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h} h ${m} min`:`${m} min`};
-function boardRow(){return{code:myCode(),nick:(S.nick||'').slice(0,18),rd:readiness(),gold:CARDS.filter(gold).length,lrn:CARDS.filter(learned).length,sec:S.sec||0,t:Date.now()}}
+function boardRow(){return{code:myCode(),nick:badNick(S.nick)?'':(S.nick||'').slice(0,18),rd:readiness(),gold:CARDS.filter(gold).length,lrn:CARDS.filter(learned).length,sec:S.sec||0,t:Date.now()}}
 let lastBoard='';
 async function pushBoard(force){if(!db||!uid)return;const r=boardRow(),k=JSON.stringify({...r,t:0,sec:Math.floor(r.sec/300)});if(!force&&k===lastBoard)return;
  try{await db.doc('board/'+uid).set(r);lastBoard=k}catch(e){}}
@@ -1698,6 +1698,13 @@ function openTopic(w){const all=CARDS.filter(c=>c.w===w),e=dayStart(Date.now())+
  const p=planTopic(w),pn=p.q.filter(c=>!seen(c.id)).length,pr=p.q.length-pn;$('tshp').textContent='Harjuta · '+[pn?pn+' uut':'',pr?pr+' kordust':''].filter(Boolean).join(' + ');$('tshp').onclick=()=>{$('tsh').classList.remove('up');startSession(p)};
  $('tshm').style.display=MEAN.some(m=>m.w===w)?'':'none';$('tshm').onclick=()=>openMean(w);$('tsha').textContent=`Kogu teema korraga · ${all.length} kaarti${all.length>15?' (pikk)':''}`;$('tsha').onclick=()=>{$('tsh').classList.remove('up');startSession({q:calcLast(all.filter(c=>!seen(c.id))).concat(shuf(all.filter(c=>seen(c.id)))),kind:TOPICS[w].n+' · kogu teema'},Math.max(15,Math.ceil(all.length*1.2)))};
  $('tsh').classList.add('up')}
+// ---------- nime filter ----------
+const BAD_C=/(хуй|хуи|хуе|хуё|хуя|хую|хули|пизд|пезд|ебат|ебал|ебан|ебл|ебу|еби|ёб|бля|сука|суки|сучк|мудак|мудил|пидор|пидар|пидр|залуп|гандон|гондон|шлюх|дроч|жоп|манда|говн|срат|нацис|гитлер)/,
+ BAD_L=/(fuck|fuk|fck|shit|bitch|cunt|dick|cock|pussy|nigg|niga|faggot|whore|slut|porn|penis|vagina|rape|hitler|nazi|huy|hui|huj|xuy|xui|pizd|pezd|blya|blyat|bljat|suka|cyka|eban|ebal|pidor|pidar|pidr|mudak|zalup|gandon|zhopa|jopa|türa|tyra|perse|munn|nussi|vittu|pede)/;
+function badNick(v){let t=String(v||'').toLowerCase().replace(/ё/g,'е').replace(/[0@4]/g,m=>({'0':'o','@':'a','4':'a'}[m])).replace(/[1!|]/g,'i').replace(/3/g,'e').replace(/[5$]/g,'s').replace(/7/g,'t').replace(/[^a-zäöüõšža-я]/g,'');
+ const L2C={a:'а',e:'е',o:'о',p:'р',c:'с',x:'х',y:'у',k:'к',m:'м',h:'н',t:'т',b:'в',i:'и',u:'и'},C2L={'а':'a','е':'e','о':'o','р':'p','с':'c','х':'x','у':'y','к':'k','м':'m','н':'h','т':'t','в':'b','и':'u'};
+ const cyr=t.replace(/[a-z]/g,m=>L2C[m]||m),lat=t.replace(/[а-я]/g,m=>C2L[m]||m);return BAD_C.test(cyr)||BAD_C.test(t)||BAD_L.test(lat)||BAD_L.test(t)}
+let banCodes=[];
 let lbData=null,lbAt=0;
 async function openBoard(){$('lsh').classList.add('up');$('lcode').textContent='#'+myCode();$('lnick').value=S.nick||'';$('lnick').placeholder='#'+myCode();
  $('lme').textContent=`valmidus ${readiness()}% · kuldseid ${CARDS.filter(gold).length} · äpis ${fmtT(S.sec)}`;
@@ -1705,17 +1712,17 @@ async function openBoard(){$('lsh').classList.add('up');$('lcode').textContent='
  if(!lbData)$('lst').innerHTML='<div class="px" style="padding:18px 4px;color:var(--mut)">LAEN…</div>';
  await pushBoard();if(lbData&&Date.now()-lbAt<300000){renderBoard();return}
  try{const r=await Promise.race([db.collection('board').get(),new Promise(res=>setTimeout(()=>res('TO'),10000))]);if(r==='TO')throw 0;
-  const docs=r&&r.docs?r.docs:Array.isArray(r)?r:[];lbAt=Date.now();lbData=docs.map(d=>{const v=typeof d.data==='function'?d.data():(d.data||d);return{id:d.id||(d.ref&&d.ref.id)||'',...v}}).filter(x=>x&&x.code);renderBoard()}
+  const docs=r&&r.docs?r.docs:Array.isArray(r)?r:[];if(ONGH){try{const bn=await db.doc('mod/ban').get();banCodes=(bn&&Array.isArray(bn.codes)?bn.codes:[]).map(c=>String(c).replace('#','').toUpperCase())}catch(e){}}lbAt=Date.now();lbData=docs.map(d=>{const v=typeof d.data==='function'?d.data():(d.data||d);return{id:d.id||(d.ref&&d.ref.id)||'',...v}}).filter(x=>x&&x.code);renderBoard()}
  catch(e){if(!lbData)$('lst').innerHTML='<div style="padding:18px 4px;color:var(--mut);font-size:14px">Edetabelit ei õnnestunud laadida. Proovi hiljem uuesti.</div>'}}
-function renderBoard(){if(!lbData)return;const me=uid;const bc=new Map();lbData.forEach(x=>{const k=String(x.code);const o=bc.get(k);if(!o||x.id===me||(o.id!==me&&(x.t||0)>(o.t||0)))bc.set(k,x)});const L=[...bc.values()].filter(x=>x.id===me||x.code!==myCode()).map(x=>x.id===me?{...x,...boardRow(),id:me}:x);if(!L.some(x=>x.id===me))L.push({...boardRow(),id:me});
+function renderBoard(){if(!lbData)return;const me=uid;const bc=new Map();lbData.filter(x=>x.id===me||!banCodes.includes(String(x.code).toUpperCase())).forEach(x=>{const k=String(x.code);const o=bc.get(k);if(!o||x.id===me||(o.id!==me&&(x.t||0)>(o.t||0)))bc.set(k,x)});const L=[...bc.values()].filter(x=>x.id===me||x.code!==myCode()).map(x=>x.id===me?{...x,...boardRow(),id:me}:x);if(!L.some(x=>x.id===me))L.push({...boardRow(),id:me});
  L.sort((a,b)=>(b.rd||0)-(a.rd||0)||(b.gold||0)-(a.gold||0)||(b.lrn||0)-(a.lrn||0)||(a.sec||0)-(b.sec||0));
  const BITS=['001','010','011'];
- $('lst').innerHTML=L.map((x,i)=>{const nm=String(x.nick||'').trim()||('#'+String(x.code||'????'));const p=i+1;
-  return`<div class="lr ${p<=3?'p'+p:''} ${x.id===me?'me':''}">${p<=3?`<span class="lbits">${BITS[i]}</span>`:''}<span class="lp">${p}</span><span class="ln"><b>${esc(nm)}${x.id===me?' <span style="color:var(--a);font:600 11px Inter">(sina)</span>':''}</b><span>${String(x.nick||'').trim()?'#'+esc(String(x.code||''))+' · ':''}${fmtT(x.sec)} · <span style="color:var(--gold)">■</span> ${+x.gold||0}</span></span><span class="lv">${Math.max(0,Math.min(100,+x.rd||0))}%</span></div>`}).join('')}
+ $('lst').innerHTML=L.map((x,i)=>{const okn=String(x.nick||'').trim()&&!badNick(x.nick)?String(x.nick).trim():'';const nm=okn||('#'+String(x.code||'????'));const p=i+1;
+  return`<div class="lr ${p<=3?'p'+p:''} ${x.id===me?'me':''}">${p<=3?`<span class="lbits">${BITS[i]}</span>`:''}<span class="lp">${p}</span><span class="ln"><b>${esc(nm)}${x.id===me?' <span style="color:var(--a);font:600 11px Inter">(sina)</span>':''}</b><span>${okn?'#'+esc(String(x.code||''))+' · ':''}${fmtT(x.sec)} · <span style="color:var(--gold)">■</span> ${+x.gold||0}</span></span><span class="lv">${Math.max(0,Math.min(100,+x.rd||0))}%</span></div>`}).join('')}
 $('lb').onclick=openBoard;$('lshx').onclick=()=>$('lsh').classList.remove('up');
-$('lnick').addEventListener('change',()=>{const v=$('lnick').value.replace(/[\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,18);$('lnick').value=v;S.nick=v;save();pushBoard(true).then(()=>{$('lsav').style.opacity=1;setTimeout(()=>$('lsav').style.opacity=0,1200);renderBoard()})});
+$('lnick').addEventListener('change',()=>{const v=$('lnick').value.replace(/[\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,18);if(badNick(v)){$('lnick').value=S.nick||'';const l=$('lsav');l.textContent='✗ keelatud nimi';l.style.color='var(--bad)';l.style.opacity=1;setTimeout(()=>{l.style.opacity=0;setTimeout(()=>{l.textContent='✓';l.style.color='var(--a)'},300)},1800);return}$('lnick').value=v;S.nick=v;save();pushBoard(true).then(()=>{$('lsav').style.opacity=1;setTimeout(()=>$('lsav').style.opacity=0,1200);renderBoard()})});
 $('lnick').addEventListener('keydown',e=>{if(e.key==='Enter')$('lnick').blur()});
-let onp=0;$('onx').onclick=()=>{if(onp===0){const v=$('onn').value.replace(/[\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,18);if(v){S.nick=v;save();pushBoard(true)}}
+let onp=0;$('onx').onclick=()=>{if(onp===0){const v=$('onn').value.replace(/[\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,18);if(v&&badNick(v)){$('onn').value='';$('onn').placeholder='vali teine nimi';return}if(v){S.nick=v;save();pushBoard(true)}}
  onp++;if(onp>2){$('onb').classList.remove('up');S.onb=1;S.help=1;save();return}document.querySelectorAll('#onb .onp').forEach(p=>p.style.display=+p.dataset.p===onp?'':'none');document.querySelectorAll('#onbd .od').forEach((d,i)=>d.classList.toggle('on',i<=onp));$('onx').textContent=onp===2?'Alusta':'Edasi →'};
 $('onn').addEventListener('keydown',e=>{if(e.key==='Enter')$('onx').click()});
 $('help').onclick=()=>$('hsh').classList.add('up');const closeHelp=()=>{$('hsh').classList.remove('up');if(!S.help){S.help=1;save()}};$('hshx').onclick=closeHelp;$('hshok').onclick=closeHelp;
