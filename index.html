@@ -1989,6 +1989,7 @@ $('chk').onclick=()=>{if(!ses)return;if(inst.mode==='mg'){mgCheck();return}if(in
  $('sa').innerHTML=top;$('why').innerHTML='';$('exp').innerHTML='';$('nx').disabled=needFix;
  if($('retry'))$('retry').onclick=startRetry;
  if(needFix){const f=$('fix');f.oninput=()=>{const good=norm(f.value)===norm(real)||(inst.al||[]).some(a=>norm(a)===norm(f.value));if(good){$('nx').disabled=false;f.parentNode.style.borderColor='#0f9d76';f.disabled=true}};f.onkeydown=e=>{if(e.key==='Enter'&&!$('nx').disabled)$('nx').click()};setTimeout(()=>{try{f.focus({preventScroll:true})}catch(e){}},700)}
+ const qi=ses.i;
  const fin=whyOk=>{if(whyOk===true)s.wq=1;const wasG=gold(card);const grade=!ok?'bad':(inst.selfGrade==='weak'||hu>0||inst.joker||whyOk===false||auto||(inst.mode==='yr'&&Math.abs(+v-+inst.a)>10))?'weak':'good';
   const isRev=ses.revStart!==undefined&&ses.i>=ses.revStart,pre=JSON.stringify(S.cards[card.id]||{});ses.snap=ses.snap||{};if(grade==='bad'&&!isRev&&!ses.snap[card.id])ses.snap[card.id]=pre;
   schedule(card,grade,raw);
@@ -1998,13 +1999,13 @@ $('chk').onclick=()=>{if(!ses)return;if(inst.mode==='mg'){mgCheck();return}if(in
   $('sc').textContent=(card.g&&grade==='good'?`oskus ${Math.min(SKILL_N,S.cards[card.id].sk||0)}/${SKILL_N} · `:'')+(isRev?(grade==='bad'?'jääb nõrkade hulka':'✓ viga lunastatud'):grade==='bad'?'tuleb revanšis tagasi':grade==='weak'?'kordus: homme':(()=>{const d=(S.cards[card.id].due-Date.now())/DAY;return'kordus: '+(d<1?Math.max(1,Math.round(d*24))+' h':Math.round(d)+' p')+' pärast'})());
   if(grade==='bad'&&!isRev){ses.again.add(card.id);ses.rev=ses.rev||[];if(!ses.rev.includes(card.id))ses.rev.push(card.id)}
   if(isRev&&grade!=='bad'){$('sv').textContent='✓ LUNASTATUD';}
-  combo(ok);ses.res[ses.i]=grade;const sg=$('prog').children[ses.i];if(sg){sg.classList.remove('cur');sg.classList.add('r-'+grade);if(grade==='good'&&gold(card)){sg.classList.add('r-gold');(ses.rg=ses.rg||{})[ses.i]=1}}
+  combo(ok);ses.res[qi]=grade;const sg=$('prog').children[qi];if(sg){sg.classList.remove('cur');sg.classList.add('r-'+grade);if(grade==='good'&&gold(card)){sg.classList.add('r-gold');(ses.rg=ses.rg||{})[qi]=1}}
   if(grade==='good')ses.good++;explain()};
  if(ok&&inst.why&&inst.mode==='mc'&&fast){const good=inst.why[0],wo=shuf(inst.why);
   $('why').innerHTML=`<div class="px" style="margin-top:14px;color:var(--a)">MIKS?</div><div id="wo" class="g1" style="margin-top:8px">${wo.map((x,j)=>`<button class="op" data-v="${esc(x)}" style="font-size:13.5px;padding:9px 12px"><span class="k">${'ABC'[j]}</span><span>${esc(x)}</span></button>`).join('')}</div>`;
   $('nx').disabled=true;
   $('wo').onclick=e=>{const c=e.target.closest('.op');if(!c||$('wo').dataset.d)return;$('wo').dataset.d=1;const r=c.dataset.v===good;
-   $('wo').querySelectorAll('.op').forEach(el=>el.classList.add(el.dataset.v===good?'ok':el===c?'bad':'dim'));$('nx').disabled=false;setTimeout(()=>{fin(r)},500)};
+   $('wo').querySelectorAll('.op').forEach(el=>el.classList.add(el.dataset.v===good?'ok':el===c?'bad':'dim'));fin(r);$('nx').disabled=false};
   }else fin();
  if(inst.mode==='open'){setTimeout(()=>{$('nx').click()},ok?900:600);return}
  setTimeout(()=>$('sheet').classList.add('up'),ok?1250:850)};
