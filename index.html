@@ -1614,13 +1614,17 @@ const SUN="\n                     ..\n                     --\n                 
 const RISE="\n\n\n\n\n\n\n                  .      .\n                  -      -\n           :.     =-    -=     .:\n            -=    -+    +-    =-\n     ..      --   .:----:.   --      ..\n       -=:    :=****####****=:    :=-\n         -. -**######%%######**- .-\n  ...     :**###%%%%%%%%%%%%###**:     ...\n   .:=+- :**##%%%%@@@@@@@@%%%%##**: -+=:.\n         **##%%%@@@@@@@@@@@@%%%##**\n        -*###%%@@@@@@@@@@@@@@%%###*-\n==========++****############****++==========\n          ........................\n            ....................\n\n\n\n\n\n";
 const MOON="\n                 ......     .\n            .:==+=--:.                *\n          -**++==-:.\n       .+##*++=--.\n      -###**+=--.\n     +%%#**++=-:\n    +%%##**+=--.\n   :@%%##*++=-:\n   *@%%##**+=-:                          .\n   @@%%##**+==-.\n   @@@%%##*++=-:\n   *@@%%##**+==-:                  .\n   :@@@%%##**+==-:\n    +@@@%%##**++=--:\n     *@@@%%##**++==--:.\n      =@@@%%%##**+++==--::..      ...     .\n       .*@@@%%%##***+++====--------:\n         .=%@@%%%###****++++++++=:\n            .=*%%%%%#####***+=:. +\n  .              ::-====:..\n";
 if(typeof WMAP!=='undefined')CARDS.forEach(c=>{if(WMAP[c.id])c.w=WMAP[c.id]});
+// eksamil tõenäoliselt mitte (lambda.ee "Eksamiks" nimekirjades puudu): uued kaardid tulevad viimasena; SKIP — ainult „Kogu teema“ all
+const LATER=new Set(['11-01','11-02','11-03','14-43','14-52','14-65','02-12','02-13','01-13','01-14','01-15','01-16','06-11','06-12','06-13','06-14','06-15','06-16','06-17','06-18','06-19','06-20','08-18','08-20','08-21','08-22','10-10','10-21','10-22','10-23','10-24','10-25','12-11','12-17','12-18','12-19','14-33']),SKIP=new Set(['14-53','14-54']),XTRA=[];
+CARDS.forEach(c=>{if(LATER.has(c.id))c.later=1});for(let i=CARDS.length-1;i>=0;i--)if(SKIP.has(CARDS[i].id))XTRA.unshift(CARDS.splice(i,1)[0]);
+const laterLast=q=>q.filter(c=>!c.later).concat(q.filter(c=>c.later));
 setTimeout(()=>{const e=document.getElementById('onbn');if(e)e.textContent=CARDS.length},0);
 const ORDER=[4,3,2,21,8,11,10,25,7,23,6,1,5,12],DIFF={4:1,3:1,2:1,21:1,8:2,11:2,10:2,25:2,7:2,23:3,6:3,1:3,5:3,12:3};
 const WEEKS=Object.keys(TOPICS).map(Number).sort((a,b)=>(ORDER.indexOf(a)+99*(ORDER.indexOf(a)<0))-(ORDER.indexOf(b)+99*(ORDER.indexOf(b)<0)));
-const BYID={};CARDS.forEach(c=>BYID[c.id]=c);
+const BYID={};CARDS.concat(XTRA).forEach(c=>BYID[c.id]=c);
 const isCalc=c=>!!(c.g||c.st);
 const byTopic=a=>a.slice().sort((x,y)=>WEEKS.indexOf(x.w)-WEEKS.indexOf(y.w));
-const NEWORDER=byTopic(CARDS.filter(c=>!isCalc(c))).concat(byTopic(CARDS.filter(isCalc)));
+const NEWORDER=laterLast(byTopic(CARDS.filter(c=>!isCalc(c))).concat(byTopic(CARDS.filter(isCalc))));
 const calcLast=q=>q.filter(c=>!isCalc(c)).concat(q.filter(isCalc));
 const isYear=a=>/^(1[89]|20)\d\d$/.test(String(a));const YEAR_TOL=30;
 
@@ -1723,7 +1727,7 @@ function plan(mode){
   return{q:calcLast(shuf(weakest(10,[]))),kind:'Nõrgemad kaardid'}}
  const nb=newBlock(4),d=shuf(dueList().slice(0,6));let q=interleave(nb,d);
  if(q.length<6)q=q.concat(weakest(6-q.length,q));return{q:calcLast(q.slice(0,10)),kind:'Uus plokk'}}
-function planTopic(w){const all=CARDS.filter(c=>c.w===w);const d=all.filter(c=>seen(c.id)&&S.cards[c.id].due<dayStart(Date.now())+DAY);const nw=calcLast(all.filter(c=>!seen(c.id))).slice(0,Math.max(4,Math.min(7,10-d.length)));
+function planTopic(w){const all=CARDS.filter(c=>c.w===w);const d=all.filter(c=>seen(c.id)&&S.cards[c.id].due<dayStart(Date.now())+DAY);const nw=laterLast(calcLast(all.filter(c=>!seen(c.id)))).slice(0,Math.max(4,Math.min(7,10-d.length)));
  let q=interleave(nw,shuf(d));if(q.length<10)q=q.concat(shuf(all.filter(c=>!q.includes(c)&&seen(c.id))).sort((a,b)=>S.cards[a.id].iv-S.cards[b.id].iv).slice(0,10-q.length));
  return{q:calcLast(q.slice(0,10)),kind:TOPICS[w].n}}
 
@@ -1768,7 +1772,7 @@ function openTopic(w){const all=CARDS.filter(c=>c.w===w),e=dayStart(Date.now())+
   const st=!x||!x.n?'uus — pole veel näinud':gold(c)?(burning(c)?'kuldne, aga hakkad unustama — korda':'kuldne ✓'):x.lw?'viimati vale vastus':learned(c)?`kulla poole ${Math.min(GOLD_S-1,x.s)}/${GOLD_S}`+(c.g?` · lahendusi eri arvudega ${Math.min(SKILL_N,x.sk||0)}/${SKILL_N}`:''):'pole veel õigesti vastanud';
   $('tshi').innerHTML=`<div class="tshi"><div style="font-size:14px;line-height:1.35">${esc(c.q)}</div>${c.g?'':`<div style="font-size:14px;font-weight:600;color:var(--a);margin-top:4px">${esc(c.a)}</div>`}<div class="mn" style="font-size:11px;color:var(--mut);margin-top:6px">${st}</div></div>`};
  const p=planTopic(w),pn=p.q.filter(c=>!seen(c.id)).length,pr=p.q.length-pn;$('tshp').textContent='Harjuta · '+[pn?pn+' uut':'',pr?pr+' kordust':''].filter(Boolean).join(' + ');$('tshp').onclick=()=>{$('tsh').classList.remove('up');startSession(p)};
- $('tshm').style.display=MEAN.some(m=>m.w===w)?'':'none';tshmLabel();$('tshm').onclick=()=>openMean(w);$('tsha').textContent=`Kogu teema korraga · ${all.length} kaarti${all.length>15?' (pikk)':''}`;$('tsha').onclick=()=>{$('tsh').classList.remove('up');startSession({q:calcLast(all.filter(c=>!seen(c.id))).concat(shuf(all.filter(c=>seen(c.id)))),kind:TOPICS[w].n+' · kogu teema'},Math.max(15,Math.ceil(all.length*1.2)))};
+ $('tshm').style.display=MEAN.some(m=>m.w===w)?'':'none';tshmLabel();$('tshm').onclick=()=>openMean(w);$('tsha').textContent=`Kogu teema korraga · ${all.length} kaarti${all.length>15?' (pikk)':''}`;$('tsha').onclick=()=>{$('tsh').classList.remove('up');const al2=all.concat(XTRA.filter(c=>c.w===w));startSession({q:calcLast(al2.filter(c=>!seen(c.id))).concat(shuf(al2.filter(c=>seen(c.id)))),kind:TOPICS[w].n+' · kogu teema'},Math.max(15,Math.ceil(al2.length*1.2)))};
  $('tsh').classList.add('up')}
 // ---------- nime filter ----------
 const BAD_C=/(хуй|хуи|хуе|хуё|хуя|хую|хули|пизд|пезд|ебат|ебал|ебан|ебл|ебу|еби|ёб|бля|сука|суки|сучк|мудак|мудил|пидор|пидар|пидр|залуп|гандон|гондон|шлюх|дроч|жоп|манда|говн|срат|нацис|гитлер)/,
@@ -2077,8 +2081,8 @@ function combo(ok){const c=$('cmb');if(ok){ses.combo++;ses.best=Math.max(ses.bes
  if([3,5,10,15,20,30].includes(ses.combo)){const t=$('toast');t.innerHTML=`<b>×${ses.combo}</b><span>${ses.combo} ÕIGET JÄRJEST${gj?' · +1 JOKKER':''}</span>`;t.classList.remove('on');void t.offsetWidth;setTimeout(()=>t.classList.add('on'),150)}}
 function burstBits(w){const k=topicBits(w);$('bits').innerHTML=Array.from({length:8},(_,j)=>`<span class="b ${j<k?'on':''}" style="width:6px;height:6px;${j===k-1?'animation:bp .6s':''}"></span>`).join('')}
 const MEANI={};if(typeof MEAN!=='undefined')MEAN.forEach((m,i)=>m.ids.forEach(id=>MEANI[id]=i));
-if(typeof MEAN!=='undefined')MEAN.forEach(m=>{const k={};m.ids.forEach(id=>{const c=CARDS.find(x=>x.id===id);if(c)k[c.w]=(k[c.w]||0)+1});const b=Object.entries(k).sort((x,y)=>y[1]-x[1])[0];if(b)m.w=+b[0]});
-const CBY={};CARDS.forEach(c=>CBY[c.id]=c);
+if(typeof MEAN!=='undefined')MEAN.forEach(m=>{const k={};m.ids.forEach(id=>{const c=CARDS.find(x=>x.id===id);if(c)k[c.w]=(k[c.w]||0)+1});const b=Object.entries(k).sort((x,y)=>y[1]-x[1])[0];m.w=b?+b[0]:0});
+const CBY={};CARDS.concat(XTRA).forEach(c=>CBY[c.id]=c);
 function ml(){if(S.ml!=='ru'&&S.ml!=='et'){const L=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();S.ml=/\bru/.test(L)?'ru':'et'}return S.ml}
 function mT(i,k){const m=MEAN[i];return ml()==='et'&&typeof MEAN_ET!=='undefined'&&MEAN_ET[i]?MEAN_ET[i][k]:m[k]}
 const lxs=()=>`<span class="lxs" role="button" tabindex="0" aria-label="Keel / язык"><i class="${ml()==='ru'?'on':''}">RU</i><i class="${ml()==='et'?'on':''}">ET</i></span>`;
@@ -2289,14 +2293,14 @@ function fpTask(){const r=Math.random();
  if(r<.5){const fib=[1,1];for(let i=2;i<8;i++)fib.push(fib[i-1]+fib[i-2]);const L=shuf([0,1,2,3,4,5,6]).slice(0,3),A=L.map(x=>fib[x]);
   return{type:'txt',q:`On antud järgmine funktsionaalne programm. Mis on avaldise map(foo,[${L}]) arvutamise tulemus?`,c:'foo(0) = 1\nfoo(1) = 1\nfoo(x) = foo(x-1)+foo(x-2)\n\nmap(f,[]) = []\nmap(f,[h|t]) = [f(h) | map(f,t)]',a:'['+A.join(',')+']',al:[A.join(','),A.join(' ')],ph:'[ , , ]',w:12,sk:'Funktsionaalne programm',ex:`foo on Fibonacci: foo(0..6) = ${fib.slice(0,7).join(', ')}. map rakendab foo igale elemendile: [${L.map((x,i)=>`foo(${x})=${A[i]}`).join(', ')}].`}}
  const k=r<.75?'lam':'pro',m=G[k].make(G[k].init(),false);return{type:'txt',q:m.q,c:m.c,a:String(m.a),al:[],ph:'vastus',num:/^\d+$/.test(String(m.a)),w:12,sk:k==='lam'?'Lambda-arvutus':'Prolog',ex:(m.st||[]).join(' → ')}}
-function factTask(weeks,sk,used){const pool=CARDS.filter(c=>!c.g&&!c.chk&&c.d&&c.d.length>=3&&weeks.includes(c.w)&&!isYear(c.a)&&!used.has(c.id));const c=pick(pool);if(!c)return null;used.add(c.id);
+function factTask(weeks,sk,used){const pool=CARDS.filter(c=>!c.later&&!c.g&&!c.chk&&c.d&&c.d.length>=3&&weeks.includes(c.w)&&!isYear(c.a)&&!used.has(c.id));const c=pick(pool);if(!c)return null;used.add(c.id);
  return{type:'mc',q:c.q,c:c.c||'',a:c.a,opts:shuf([c.a,...shuf(c.d).slice(0,3)]),id:c.id,w:c.w,sk,ex:c.ex||''}}
 function yearTask(used){const pool=CARDS.filter(c=>!c.chk&&isYear(c.a)&&!used.has(c.id));const c=pick(pool);used.add(c.id);const A=+c.a,all=[A,...(c.d||[]).map(Number).filter(x=>x>1700)];
  const lo=Math.min(1900,Math.floor((Math.min(...all)-60)/10)*10),hi=2030;
  return{type:'yr',q:c.q+` (±${YEAR_TOL} aastat on OK)`,a:String(c.a),lo,hi,id:c.id,w:c.w,sk:'Ajalugu',ex:c.ex||''}}
-function openTask(slot,sk,used){const pool=CARDS.filter(c=>c.slot===slot&&c.open&&!used.has(c.id));const c=pick(pool);if(!c)return null;used.add(c.id);return{type:'open',q:c.q,c:c.c||'',a:c.a,id:c.id,w:c.w,sk,ex:''}}
-function slotMc(slot,sk,used){const pool=CARDS.filter(c=>c.slot===slot&&!c.open&&c.d&&c.d.length>=3&&!used.has(c.id));const c=pick(pool);if(!c)return null;used.add(c.id);return{type:'mc',q:c.q,c:c.c||'',a:c.a,opts:shuf([c.a,...shuf(c.d).slice(0,3)]),id:c.id,w:c.w,sk,ex:c.ex||''}}
-function yearSlot(used){const pool=CARDS.filter(c=>c.src===14&&isYear(c.a)&&!used.has(c.id));const c=pick(pool);if(!c)return yearTask(used);used.add(c.id);const A=+c.a;return{type:'yr',q:c.q+` (±${YEAR_TOL} aastat on OK)`,a:c.a,lo:Math.min(1900,Math.floor((A-60)/10)*10),hi:2030,id:c.id,w:c.w,sk:'Ajalugu',ex:''}}
+function openTask(slot,sk,used){const pool=CARDS.filter(c=>!c.later&&c.slot===slot&&c.open&&!used.has(c.id));const c=pick(pool);if(!c)return null;used.add(c.id);return{type:'open',q:c.q,c:c.c||'',a:c.a,id:c.id,w:c.w,sk,ex:''}}
+function slotMc(slot,sk,used){const pool=CARDS.filter(c=>!c.later&&c.slot===slot&&!c.open&&c.d&&c.d.length>=3&&!used.has(c.id));const c=pick(pool);if(!c)return null;used.add(c.id);return{type:'mc',q:c.q,c:c.c||'',a:c.a,opts:shuf([c.a,...shuf(c.d).slice(0,3)]),id:c.id,w:c.w,sk,ex:c.ex||''}}
+function yearSlot(used){const pool=CARDS.filter(c=>!c.later&&c.src===14&&isYear(c.a)&&!used.has(c.id));const c=pick(pool);if(!c)return yearTask(used);used.add(c.id);const A=+c.a;return{type:'yr',q:c.q+` (±${YEAR_TOL} aastat on OK)`,a:c.a,lo:Math.min(1900,Math.floor((A-60)/10)*10),hi:2030,id:c.id,w:c.w,sk:'Ajalugu',ex:''}}
 function examBuild(){const used=new Set(),r=Math.random;
  const T=[openTask(1,'Isik ajaloos',used)||slotMc(1,'Isik ajaloos',used),
   r()<.5?yearSlot(used):openTask(2,'Ajalugu',used),
