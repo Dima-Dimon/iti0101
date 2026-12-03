@@ -1626,7 +1626,7 @@ const isYear=a=>/^(1[89]|20)\d\d$/.test(String(a));const YEAR_TOL=30;
 
 // ---------- state ----------
 const KEY='iti0101-v1';
-let S={v:1,t:0,exam:'2026-12-30',cards:{}};
+let S={v:1,t:0,exam:'2027-01-07',cards:{}};
 try{const j=localStorage.getItem(KEY);if(j){const o=JSON.parse(j);if(o&&o.cards)S=o}}catch(e){}
 const cs=id=>S.cards[id]||(S.cards[id]={n:0,s:0,iv:0,due:0,lap:0});
 const ONGH=/github\.io$/.test(location.hostname);
@@ -1684,7 +1684,7 @@ function syncLabel(){const t={local:'● seadmes',cloud:'● sünkroonitud',err:
 
 // ---------- time ----------
 function dayStart(t){const d=new Date(t);if(d.getHours()<4)d.setDate(d.getDate()-1);d.setHours(4,0,0,0);return d.getTime()}
-const examTs=()=>new Date(S.exam+'T09:00').getTime();
+const examTs=()=>{if(!S.exam||S.exam==='2026-12-30')S.exam='2027-01-07';return new Date(S.exam+'T09:00').getTime()};
 const daysLeft=()=>Math.max(0,Math.ceil((examTs()-Date.now())/DAY));
 const autoMode=()=>{const h=new Date().getHours();return h>=16||h<4?'e':h<11?'m':'d'};
 const ART={m:RISE,d:SUN,e:MOON},LEN={m:15,d:10,e:15};
