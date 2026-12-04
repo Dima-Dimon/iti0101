@@ -2100,10 +2100,10 @@ function rxText(id){if(ml()==='et'){const c=CBY[id];return(typeof RUEX_ET!=='und
 function lxInner(k,id,intro){const et=ml()==='et';
  if(k==='rx'){const on=S.ruex||intro==='open';return`<button class="ruexb px" type="button"><span>MIKS NII? ${lxs()}</span><span class="ruexc">${on?'▲':'▼'}</span></button><div class="ruext">${esc(rxText(id)||'')}</div>`}
  const i=MEANI[id];
- if(k==='mi')return`<div class="px" style="color:var(--a);display:flex;justify-content:space-between;gap:8px;align-items:center"><span>${et?'SISU':'СУТЬ'} · ${esc(mT(i,'t'))}</span>${lxs()}</div><div style="margin-top:6px">${esc(mT(i,'s'))}</div><button class="meanb" data-m="${i}" type="button">${et?'Näide ja kuidas eksamil kirjutada →':'Пример и как написать на экзамене →'}</button>`;
+ if(k==='mi')return`<div class="px" style="color:var(--a);display:flex;justify-content:space-between;gap:8px;align-items:center"><span>${et?'SISU':'СУТЬ'} · ${esc(mT(i,'t'))}</span>${lxs()}</div><div style="margin-top:6px">${esc(mT(i,'s'))}</div><div class="mee"><span class="px" style="color:var(--a)">EKSAMIL KIRJUTA</span><div style="margin-top:4px">${esc(MEAN[i].e)}</div></div><button class="meanb" data-m="${i}" type="button">${et?'Näide ja kogu teema sisu →':'Пример и вся суть темы →'}</button>`;
  return`<span>${et?'TEEMA SISU':'СУТЬ ТЕМЫ'} · ${esc(mT(i,'t'))}</span><span>→</span>`}
 function meanH(id,intro){const i=MEANI[id];if(i===undefined)return'';
- if(intro)return`<div class="meanc lx" data-k="mi" data-id="${id}">${lxInner('mi',id,1)}</div>`;
+ if(intro){const v=S.mnv=S.mnv||{};if(!v[i]){v[i]=1;save();return`<div class="meanc lx" data-k="mi" data-id="${id}">${lxInner('mi',id,1)}</div>`}}
  return`<button class="meanb meanl px lx" data-k="ml" data-id="${id}" data-m="${i}" type="button">${lxInner('ml',id)}</button>`}
 function skmH(key,open){return typeof SKEEM!=='undefined'&&SKEEM[key]?`<details class="skm"${open?' open':''}><summary>SKEEM</summary><div class="skmb">${SKEEM[key]}</div></details>`:''}
 function cardSkm(id){const key=typeof SKMAP!=='undefined'&&SKMAP[id];if(!key)return'';const v=S.skv=S.skv||{};const first=!v[key];if(first){v[key]=1;save()}return skmH(key,first)}
