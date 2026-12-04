@@ -456,6 +456,7 @@ button.ttc.res{border-color:color-mix(in srgb,var(--a) 60%,transparent)}
     <button id="tshm" class="meanb meanl px" type="button" style="margin-top:14px"><span>СУТЬ ТЕМЫ ПРОСТЫМИ СЛОВАМИ · RU</span><span>→</span></button>
     <button id="tshp" class="go" style="margin-top:18px"></button>
     <button id="tshk" class="go ktb" style="margin-top:10px">Mini-kontrolltöö</button>
+    <div id="tshkh" style="text-align:center;font-size:13px;color:var(--mut);margin-top:6px">Kõik õigesti → kogu teema kuldne</div>
     <button id="tsha" class="go ghost" style="margin-top:10px;font-size:15px"></button>
   </div>
   <div id="lsh" class="sheet">
@@ -1805,7 +1806,7 @@ function openTopic(w){const all=CARDS.filter(c=>c.w===w),e=dayStart(Date.now())+
   const st=!x||!x.n?'uus — pole veel näinud':gold(c)?(burning(c)?'kuldne, aga hakkad unustama — korda':'kuldne ✓'):x.lw?'viimati vale vastus':learned(c)?`kulla poole ${Math.min(GOLD_S-1,x.s)}/${GOLD_S}`+(c.g?` · lahendusi eri arvudega ${Math.min(SKILL_N,x.sk||0)}/${SKILL_N}`:''):'pole veel õigesti vastanud';
   $('tshi').innerHTML=`<div class="tshi"><div style="font-size:14px;line-height:1.35">${esc(c.q)}</div>${c.g?'':`<div style="font-size:14px;font-weight:600;color:var(--a);margin-top:4px">${esc(c.a)}</div>`}<div class="mn" style="font-size:11px;color:var(--mut);margin-top:6px">${st}</div></div>`};
  const p=planTopic(w),pn=p.q.filter(c=>!seen(c.id)).length,pr=p.q.length-pn;$('tshp').textContent='Harjuta · '+[pn?pn+' uut':'',pr?pr+' kordust':''].filter(Boolean).join(' + ');$('tshp').onclick=()=>{$('tsh').classList.remove('up');startSession(p)};
- $('tshm').style.display=MEAN.some(m=>m.w===w)?'':'none';{const k=ktFor(w),last=S.kt&&S.kt[w];$('tshk').style.display=k.length?'':'none';$('tshk').textContent='Mini-kontrolltöö · '+(last?`viimati ${last.p}/${last.m}`:`${Math.min(KTMAX,k.length)} küsimust`);$('tshk').onclick=()=>{$('tsh').classList.remove('up');ktStart(w)}}tshmLabel();$('tshm').onclick=()=>openMean(w);$('tsha').textContent=`Kogu teema korraga · ${all.length} kaarti${all.length>15?' (pikk)':''}`;$('tsha').onclick=()=>{$('tsh').classList.remove('up');const al2=all.concat(XTRA.filter(c=>c.w===w));startSession({q:calcLast(al2.filter(c=>!seen(c.id))).concat(shuf(al2.filter(c=>seen(c.id)))),kind:TOPICS[w].n+' · kogu teema'},Math.max(15,Math.ceil(al2.length*1.2)))};
+ $('tshm').style.display=MEAN.some(m=>m.w===w)?'':'none';{const k=ktFor(w),last=S.kt&&S.kt[w];$('tshk').style.display=$('tshkh').style.display=k.length?'':'none';$('tshk').textContent='Mini-kontrolltöö · '+(last?`viimati ${last.p}/${last.m}`:`${Math.min(KTMAX,k.length)} küsimust`);$('tshk').onclick=()=>{$('tsh').classList.remove('up');ktStart(w)}}tshmLabel();$('tshm').onclick=()=>openMean(w);$('tsha').textContent=`Kogu teema korraga · ${all.length} kaarti${all.length>15?' (pikk)':''}`;$('tsha').onclick=()=>{$('tsh').classList.remove('up');const al2=all.concat(XTRA.filter(c=>c.w===w));startSession({q:calcLast(al2.filter(c=>!seen(c.id))).concat(shuf(al2.filter(c=>seen(c.id)))),kind:TOPICS[w].n+' · kogu teema'},Math.max(15,Math.ceil(al2.length*1.2)))};
  $('tsh').classList.add('up')}
 // ---------- nime filter ----------
 const BAD_C=/(хуй|хуи|хуе|хуё|хуя|хую|хули|пизд|пезд|ебат|ебал|ебан|ебл|ебу|еби|ёб|бля|сука|суки|сучк|мудак|мудил|пидор|пидар|пидр|залуп|гандон|гондон|шлюх|дроч|жоп|манда|говн|срат|нацис|гитлер)/,
