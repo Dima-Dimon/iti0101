@@ -292,6 +292,12 @@ button.ttc.res{border-color:color-mix(in srgb,var(--a) 60%,transparent)}
 @keyframes bob{50%{transform:translateY(3px)}}
 .ogb{flex:1;min-width:0;font-size:14px;padding:12px 2px;line-height:1.15;white-space:nowrap}
 @media (max-width:370px){.ogb{font-size:12.5px}}.ogb small{font-size:11px;font-weight:500;opacity:.85}
+.ktbs{display:block;font-size:12.5px;font-weight:500;opacity:.78;margin-top:3px}
+.tlink{display:block;width:100%;margin-top:14px;background:none;border:0;color:var(--mut);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ln)}
+.tlink:hover{color:var(--tx)}
+.ktskip{margin-top:6px;background:none;border:1.5px solid var(--ln);border-radius:10px;color:var(--mut);font:500 13px Inter,system-ui,sans-serif;padding:6px 12px;cursor:pointer}
+.ktskip.on{border-color:var(--bad);color:var(--bad)}
+.ktq textarea.off{opacity:.4}
 .ktb{background:linear-gradient(180deg,var(--gold2),var(--gold));border-bottom-color:#a87510;color:#3d2a00}
 .ogb.bad{background:linear-gradient(180deg,#e8705f,#c8483a);border-bottom-color:#9d3326}.ogb.mid{background:linear-gradient(180deg,#f2bd52,#d99a1e);border-bottom-color:#a87510;color:#3d2a00}
 .intro-a,.ansbox{white-space:pre-line}
@@ -456,8 +462,7 @@ button.ttc.res{border-color:color-mix(in srgb,var(--a) 60%,transparent)}
     <button id="tshm" class="meanb meanl px" type="button" style="margin-top:14px"><span>СУТЬ ТЕМЫ ПРОСТЫМИ СЛОВАМИ · RU</span><span>→</span></button>
     <button id="tshp" class="go" style="margin-top:18px"></button>
     <button id="tshk" class="go ktb" style="margin-top:10px">Mini-kontrolltöö</button>
-    <div id="tshkh" style="text-align:center;font-size:13px;color:var(--mut);margin-top:6px">Kõik õigesti → kogu teema kuldne</div>
-    <button id="tsha" class="go ghost" style="margin-top:10px;font-size:15px"></button>
+    <button id="tsha" class="tlink" type="button"></button>
   </div>
   <div id="lsh" class="sheet">
     <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:22px;font-weight:600">Edetabel</span><button id="lshx" aria-label="Sulge" style="background:none;border:0;font-size:24px;color:var(--mut);cursor:pointer">×</button></div>
@@ -1806,7 +1811,7 @@ function openTopic(w){const all=CARDS.filter(c=>c.w===w),e=dayStart(Date.now())+
   const st=!x||!x.n?'uus — pole veel näinud':gold(c)?(burning(c)?'kuldne, aga hakkad unustama — korda':'kuldne ✓'):x.lw?'viimati vale vastus':learned(c)?`kulla poole ${Math.min(GOLD_S-1,x.s)}/${GOLD_S}`+(c.g?` · lahendusi eri arvudega ${Math.min(SKILL_N,x.sk||0)}/${SKILL_N}`:''):'pole veel õigesti vastanud';
   $('tshi').innerHTML=`<div class="tshi"><div style="font-size:14px;line-height:1.35">${esc(c.q)}</div>${c.g?'':`<div style="font-size:14px;font-weight:600;color:var(--a);margin-top:4px">${esc(c.a)}</div>`}<div class="mn" style="font-size:11px;color:var(--mut);margin-top:6px">${st}</div></div>`};
  const p=planTopic(w),pn=p.q.filter(c=>!seen(c.id)).length,pr=p.q.length-pn;$('tshp').textContent='Harjuta · '+[pn?pn+' uut':'',pr?pr+' kordust':''].filter(Boolean).join(' + ');$('tshp').onclick=()=>{$('tsh').classList.remove('up');startSession(p)};
- $('tshm').style.display=MEAN.some(m=>m.w===w)?'':'none';{const k=ktFor(w),last=S.kt&&S.kt[w];$('tshk').style.display=$('tshkh').style.display=k.length?'':'none';$('tshk').textContent='Mini-kontrolltöö · '+(last?`viimati ${last.p}/${last.m}`:`${Math.min(KTMAX,k.length)} küsimust`);$('tshk').onclick=()=>{$('tsh').classList.remove('up');ktStart(w)}}tshmLabel();$('tshm').onclick=()=>openMean(w);$('tsha').textContent=`Kogu teema korraga · ${all.length} kaarti${all.length>15?' (pikk)':''}`;$('tsha').onclick=()=>{$('tsh').classList.remove('up');const al2=all.concat(XTRA.filter(c=>c.w===w));startSession({q:calcLast(al2.filter(c=>!seen(c.id))).concat(shuf(al2.filter(c=>seen(c.id)))),kind:TOPICS[w].n+' · kogu teema'},Math.max(15,Math.ceil(al2.length*1.2)))};
+ $('tshm').style.display=MEAN.some(m=>m.w===w)?'':'none';{const k=ktFor(w),last=S.kt&&S.kt[w];$('tshk').style.display=k.length?'':'none';$('tshk').innerHTML='Mini-kontrolltöö<span class="ktbs">'+(last?`viimati ${last.p}/${last.m}`:`${Math.min(KTMAX,k.length)} küsimust`)+' · kõik õigesti → kuldne</span>';$('tshk').onclick=()=>{$('tsh').classList.remove('up');ktStart(w)}}tshmLabel();$('tshm').onclick=()=>openMean(w);$('tsha').textContent=`või õpi kogu teema korraga · ${all.length} kaarti →`;$('tsha').onclick=()=>{$('tsh').classList.remove('up');const al2=all.concat(XTRA.filter(c=>c.w===w));startSession({q:calcLast(al2.filter(c=>!seen(c.id))).concat(shuf(al2.filter(c=>seen(c.id)))),kind:TOPICS[w].n+' · kogu teema'},Math.max(15,Math.ceil(al2.length*1.2)))};
  $('tsh').classList.add('up')}
 // ---------- nime filter ----------
 const BAD_C=/(хуй|хуи|хуе|хуё|хуя|хую|хули|пизд|пезд|ебат|ебал|ебан|ебл|ебу|еби|ёб|бля|сука|суки|сучк|мудак|мудил|пидор|пидар|пидр|залуп|гандон|гондон|шлюх|дроч|жоп|манда|говн|срат|нацис|гитлер)/,
@@ -2425,17 +2430,17 @@ function ktW(q){if(q._w===undefined){const k={};q.ids.forEach(id=>{const c=CARDS
 const ktFor=w=>typeof KTQ==='undefined'?[]:KTQ.filter(q=>ktW(q)===w);
 let KT=null;
 const KTMAX=10;
-function ktStart(w){const qs=ktFor(w).slice(0,KTMAX);if(!qs.length)return;KT={w,qs,res:null};$('ktn').textContent=TOPICS[w].n;$('kte').textContent='';
- $('ktb').innerHTML=`<div style="color:var(--mut);font-size:14px;line-height:1.5;margin-bottom:18px">${qs.length} küsimust nagu eksamil. Kirjuta oma sõnadega — eesti või vene keeles. Abi ei ole.</div>`+qs.map((q,i)=>`<div class="ktq"><div class="px" style="color:var(--mut)">KÜSIMUS ${i+1}/${qs.length}</div><div class="ktqt">${esc(q.q)}</div><textarea id="kta${i}" placeholder="Sinu vastus…"></textarea></div>`).join('');
+function ktStart(w){const qs=ktFor(w).slice(0,KTMAX);if(!qs.length)return;KT={w,qs,res:null,skip:new Set()};$('ktn').textContent=TOPICS[w].n;$('kte').textContent='';
+ $('ktb').innerHTML=`<div style="color:var(--mut);font-size:14px;line-height:1.5;margin-bottom:18px">${qs.length} küsimust nagu eksamil. Kirjuta oma sõnadega — eesti või vene keeles. Abi ei ole.</div>`+qs.map((q,i)=>`<div class="ktq"><div class="px" style="color:var(--mut)">KÜSIMUS ${i+1}/${qs.length}</div><div class="ktqt">${esc(q.q)}</div><textarea id="kta${i}" placeholder="Sinu vastus…"></textarea><button type="button" class="ktskip" data-i="${i}">Ei tea, jätan vahele</button></div>`).join('');
  $('ktgo').textContent='Esita';$('ktgo').onclick=ktSubmit;show('kt');$('ktb').scrollTop=0}
-function ktSubmit(){const ans=KT.qs.map((q,i)=>$('kta'+i).value.trim());const bad=ans.findIndex(a=>a.replace(/\s/g,'').length<12);if(bad>=0){$('kte').textContent='Kirjuta vastus igale küsimusele (küsimus '+(bad+1)+' on tühi või liiga lühike)';$('kta'+bad).focus();return}
- KT.res=KT.qs.map((q,i)=>Object.assign({txt:ans[i]},ktScore(q,ans[i])));ktRender();$('ktb').scrollTop=0}
+function ktSubmit(){const ans=KT.qs.map((q,i)=>KT.skip.has(i)?'':$('kta'+i).value.trim());const bad=ans.findIndex((a,i)=>!KT.skip.has(i)&&a.replace(/\s/g,'').length<12);if(bad>=0){$('kte').textContent='Küsimus '+(bad+1)+' on tühi või liiga lühike. Kirjuta vastus või jäta vahele.';$('kta'+bad).focus();return}
+ KT.res=KT.qs.map((q,i)=>KT.skip.has(i)?{txt:'',skip:1,hit:q.p.map(()=>false),pts:0}:Object.assign({txt:ans[i]},ktScore(q,ans[i])));ktRender();$('ktb').scrollTop=0}
 function ktRender(){const et=ml()==='et',sum=KT.res.reduce((a,r)=>a+r.pts,0),max=KT.res.length*10;$('kte').textContent='';
  $('ktb').innerHTML=`<div style="text-align:center;margin-bottom:18px"><div class="mn" style="font-size:40px;font-weight:600;color:${sum>=max*.7?'var(--a)':'var(--bad)'}">${sum}<span style="font-size:20px;color:var(--mut)"> / ${max}</span></div><div style="color:var(--mut);font-size:13px;margin-top:2px">Küsimused 10/10 → nende kaardid saavad kuldseks. 0 → kaardid lähevad kordamisse.</div></div>`+
  KT.qs.map((q,i)=>{const r=KT.res[i];return`<div class="ktq" style="border:1px solid var(--ln);border-radius:14px;padding:12px 14px;background:var(--card)"><div class="ktqt" style="font-size:15.5px">${esc(q.q)}</div>
   <div class="ktsc">${[0,5,10].map(v=>`<button data-i="${i}" data-v="${v}" class="${r.pts===v?'on':''}">${v}</button>`).join('')}</div>
   <div style="margin-top:10px">${q.p.map((p,k)=>`<div class="ktp ${r.hit[k]?'ok':'no'}">${r.hit[k]?'✓':'✗'} ${esc(p[et?0:1])}</div>`).join('')}</div>
-  <div class="anslab" style="margin-top:12px">Sinu vastus</div><div class="ktmine">${esc(r.txt)}</div>
+  ${r.skip?'<div class="anslab" style="margin-top:12px">Jäetud vahele</div>':`<div class="anslab" style="margin-top:12px">Sinu vastus</div><div class="ktmine">${esc(r.txt)}</div>`}
   <div class="mee"><span class="px" style="color:var(--a)">EKSAMIL KIRJUTA</span><div style="margin-top:4px">${esc(q.m)}</div></div>
   <div style="font-size:12px;color:var(--mut);margin-top:8px">Hinne on automaatne märksõnade järgi. Kui kirjutasid õigesti teiste sõnadega, paranda hinnet ülal.</div></div>`}).join('');
  $('ktgo').textContent='Valmis';$('ktgo').onclick=ktFinish}
@@ -2446,6 +2451,7 @@ function ktFinish(){const n=Date.now();let goldN=0,back=0;
   else if(r.pts===0&&x.n>0){x.due=n;x.lw=true;back++}})});
  const sum=KT.res.reduce((a,r)=>a+r.pts,0);(S.kt=S.kt||{})[KT.w]={t:n,p:sum,m:KT.res.length*10};save();KT=null;show('home');renderHome();
  toast(goldN?`${sum} p · ${goldN} kaarti on nüüd kuldsed`:back?`${sum} p · ${back} kaarti läks kordamisse`:`${sum} p salvestatud`)}
+document.addEventListener('click',e=>{const b=e.target.closest('.ktskip');if(!b||!KT||KT.res)return;const i=+b.dataset.i,t=$('kta'+i),on=!KT.skip.has(i);on?KT.skip.add(i):KT.skip.delete(i);t.disabled=on;t.classList.toggle('off',on);b.classList.toggle('on',on);b.textContent=on?'Vahele jäetud · tühista':'Ei tea, jätan vahele';$('kte').textContent=''});
 $('ktx').onclick=()=>{if(KT&&!KT.res&&KT.qs.some((q,i)=>$('kta'+i).value.trim())&&!confirm2())return;KT=null;show('home');renderHome()};
 function confirm2(){return true}
 function toast(m){const t=$('toast');t.innerHTML=`<span>${esc(m)}</span>`;t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}
