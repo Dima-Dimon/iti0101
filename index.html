@@ -292,6 +292,13 @@ button.ttc.res{border-color:color-mix(in srgb,var(--a) 60%,transparent)}
 @keyframes bob{50%{transform:translateY(3px)}}
 .ogb{flex:1;min-width:0;font-size:14px;padding:12px 2px;line-height:1.15;white-space:nowrap}
 @media (max-width:370px){.ogb{font-size:12.5px}}.ogb small{font-size:11px;font-weight:500;opacity:.85}
+.ktb{position:relative;overflow:hidden;isolation:isolate}
+.ktb::after{content:'01001011 01010100 00110001 01101011 01110100 01001011 01010100 00110001 01101011 01110100 ';position:absolute;top:0;bottom:0;left:0;display:flex;align-items:center;white-space:nowrap;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:2px;color:#5a3d00;opacity:0;pointer-events:none;z-index:-1;transition:opacity .15s}
+.ktb.hold::after{opacity:.22;animation:binslide 1.1s linear infinite}
+.ktb.hold{filter:brightness(1.08);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold2) 45%,transparent),0 0 22px color-mix(in srgb,var(--gold2) 55%,transparent)}
+@keyframes binslide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.bitp{position:fixed;z-index:9999;pointer-events:none;font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--gold2);text-shadow:0 0 8px color-mix(in srgb,var(--gold2) 70%,transparent);transform:translate(-50%,-50%);animation:bitfly .7s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes bitfly{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}70%{opacity:.9}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1.05);opacity:0}}
 .ktbs{display:block;font-size:12.5px;font-weight:500;opacity:.78;margin-top:3px}
 .tlink{display:block;width:100%;margin-top:14px;background:none;border:0;color:var(--mut);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ln)}
 .tlink:hover{color:var(--tx)}
@@ -1811,7 +1818,7 @@ function openTopic(w){const all=CARDS.filter(c=>c.w===w),e=dayStart(Date.now())+
   const st=!x||!x.n?'uus — pole veel näinud':gold(c)?(burning(c)?'kuldne, aga hakkad unustama — korda':'kuldne ✓'):x.lw?'viimati vale vastus':learned(c)?`kulla poole ${Math.min(GOLD_S-1,x.s)}/${GOLD_S}`+(c.g?` · lahendusi eri arvudega ${Math.min(SKILL_N,x.sk||0)}/${SKILL_N}`:''):'pole veel õigesti vastanud';
   $('tshi').innerHTML=`<div class="tshi"><div style="font-size:14px;line-height:1.35">${esc(c.q)}</div>${c.g?'':`<div style="font-size:14px;font-weight:600;color:var(--a);margin-top:4px">${esc(c.a)}</div>`}<div class="mn" style="font-size:11px;color:var(--mut);margin-top:6px">${st}</div></div>`};
  const p=planTopic(w),pn=p.q.filter(c=>!seen(c.id)).length,pr=p.q.length-pn;$('tshp').textContent='Harjuta · '+[pn?pn+' uut':'',pr?pr+' kordust':''].filter(Boolean).join(' + ');$('tshp').onclick=()=>{$('tsh').classList.remove('up');startSession(p)};
- $('tshm').style.display=MEAN.some(m=>m.w===w)?'':'none';{const k=ktFor(w),last=S.kt&&S.kt[w];$('tshk').style.display=k.length?'':'none';$('tshk').innerHTML='Mini-kontrolltöö<span class="ktbs">'+(last?`viimati ${last.p}/${last.m}`:`${Math.min(KTMAX,k.length)} küsimust`)+' · kõik õigesti → kuldne</span>';$('tshk').onclick=()=>{$('tsh').classList.remove('up');ktStart(w)}}tshmLabel();$('tshm').onclick=()=>openMean(w);$('tsha').textContent=`või õpi kogu teema korraga · ${all.length} kaarti →`;$('tsha').onclick=()=>{$('tsh').classList.remove('up');const al2=all.concat(XTRA.filter(c=>c.w===w));startSession({q:calcLast(al2.filter(c=>!seen(c.id))).concat(shuf(al2.filter(c=>seen(c.id)))),kind:TOPICS[w].n+' · kogu teema'},Math.max(15,Math.ceil(al2.length*1.2)))};
+ $('tshm').style.display=MEAN.some(m=>m.w===w)?'':'none';{const k=ktFor(w),last=S.kt&&S.kt[w];$('tshk').style.display=k.length?'':'none';$('tshk').innerHTML='Mini-kontrolltöö<span class="ktbs">'+(last?`viimati ${last.p}/${last.m}`:`${Math.min(KTMAX,k.length)} küsimust`)+' · kõik õigesti → kuldne</span>';$('tshk').onclick=()=>{const b=$('tshk');if(b.dataset.go)return;b.dataset.go=1;const r=b.getBoundingClientRect();bitBurst(r.left+r.width/2,r.top+r.height/2,22,1);setTimeout(()=>{delete b.dataset.go;b.classList.remove('hold');$('tsh').classList.remove('up');ktStart(w)},RM?0:380)}}tshmLabel();$('tshm').onclick=()=>openMean(w);$('tsha').textContent=`või õpi kogu teema korraga · ${all.length} kaarti →`;$('tsha').onclick=()=>{$('tsh').classList.remove('up');const al2=all.concat(XTRA.filter(c=>c.w===w));startSession({q:calcLast(al2.filter(c=>!seen(c.id))).concat(shuf(al2.filter(c=>seen(c.id)))),kind:TOPICS[w].n+' · kogu teema'},Math.max(15,Math.ceil(al2.length*1.2)))};
  $('tsh').classList.add('up')}
 // ---------- nime filter ----------
 const BAD_C=/(хуй|хуи|хуе|хуё|хуя|хую|хули|пизд|пезд|ебат|ебал|ебан|ебл|ебу|еби|ёб|бля|сука|суки|сучк|мудак|мудил|пидор|пидар|пидр|залуп|гандон|гондон|шлюх|дроч|жоп|манда|говн|срат|нацис|гитлер)/,
@@ -2452,6 +2459,16 @@ function ktFinish(){const n=Date.now();let goldN=0,back=0;
  const sum=KT.res.reduce((a,r)=>a+r.pts,0);(S.kt=S.kt||{})[KT.w]={t:n,p:sum,m:KT.res.length*10};save();KT=null;show('home');renderHome();
  toast(goldN?`${sum} p · ${goldN} kaarti on nüüd kuldsed`:back?`${sum} p · ${back} kaarti läks kordamisse`:`${sum} p salvestatud`)}
 document.addEventListener('click',e=>{const b=e.target.closest('.ktskip');if(!b||!KT||KT.res)return;const i=+b.dataset.i,t=$('kta'+i),on=!KT.skip.has(i);on?KT.skip.add(i):KT.skip.delete(i);t.disabled=on;t.classList.toggle('off',on);b.classList.toggle('on',on);b.textContent=on?'Vahele jäetud · tühista':'Ei tea, jätan vahele';$('kte').textContent=''});
+// ---------- kontrolltöö nupu bitianimatsioon ----------
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bitBurst(x,y,n,big){if(RM)return;for(let i=0;i<n;i++){const s=document.createElement('span');s.className='bitp';s.textContent=Math.random()<.5?'0':'1';
+ const a=big?Math.random()*Math.PI*2:-Math.PI/2+(Math.random()-.5)*2.2,d=(big?60:30)+Math.random()*(big?90:50);
+ s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;--r:${(Math.random()-.5)*120}deg;font-size:${11+Math.random()*(big?9:5)}px;animation-duration:${.55+Math.random()*.4}s`;
+ document.body.appendChild(s);s.addEventListener('animationend',()=>s.remove())}}
+let bitHold=null;
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.ktb');if(!b)return;b.classList.add('hold');bitBurst(e.clientX,e.clientY,8);clearInterval(bitHold);
+ bitHold=setInterval(()=>{const r=b.getBoundingClientRect();bitBurst(r.left+Math.random()*r.width,r.top+4,3)},110)});
+['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,e=>{if(!bitHold)return;clearInterval(bitHold);bitHold=null;document.querySelectorAll('.ktb.hold').forEach(b=>{if(!b.dataset.go)b.classList.remove('hold')})},true));
 $('ktx').onclick=()=>{if(KT&&!KT.res&&KT.qs.some((q,i)=>$('kta'+i).value.trim())&&!confirm2())return;KT=null;show('home');renderHome()};
 function confirm2(){return true}
 function toast(m){const t=$('toast');t.innerHTML=`<span>${esc(m)}</span>`;t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}
