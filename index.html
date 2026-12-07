@@ -1802,7 +1802,7 @@ function plan(mode){
  const nb=newBlock(4),d=shuf(dueList().slice(0,6));let q=interleave(nb,d);
  if(q.length<6)q=q.concat(weakest(6-q.length,q));return{q:calcLast(q.slice(0,10)),kind:'Uus plokk'}}
 function planTopic(w){const all=CARDS.filter(c=>inW(c,w));const d=all.filter(c=>seen(c.id)&&S.cards[c.id].due<dayStart(Date.now())+DAY);const nw=laterLast(calcLast(all.filter(c=>!seen(c.id)))).slice(0,Math.max(4,Math.min(7,10-d.length)));
- let q=interleave(nw,shuf(d));if(q.length<10)q=q.concat(shuf(all.filter(c=>!q.includes(c)&&seen(c.id))).sort((a,b)=>S.cards[a.id].iv-S.cards[b.id].iv).slice(0,10-q.length));
+ const q=interleave(nw,shuf(d));
  return{q:calcLast(q.slice(0,10)),kind:TOPICS[w].n,tw:w}}
 
 // ---------- screens ----------
@@ -1845,7 +1845,7 @@ function openTopic(w){const all=CARDS.filter(c=>inW(c,w)),e=dayStart(Date.now())
  $('tshi').innerHTML='';$('tshb').onclick=e=>{const sq=e.target.closest('.rs[data-id]');if(!sq)return;const c=BYID[sq.dataset.id],x=S.cards[c.id];$('tshb').querySelectorAll('.rs').forEach(r=>r.classList.toggle('pick',r===sq));
   const st=!x||!x.n?'uus — pole veel näinud':gold(c)?(burning(c)?'kuldne, aga hakkad unustama — korda':'kuldne ✓'):x.lw?'viimati vale vastus':learned(c)?`kulla poole ${Math.min(GOLD_S-1,x.s)}/${GOLD_S}`+(c.g?` · lahendusi eri arvudega ${Math.min(SKILL_N,x.sk||0)}/${SKILL_N}`:''):'pole veel õigesti vastanud';
   $('tshi').innerHTML=`<div class="tshi"><div style="font-size:14px;line-height:1.35">${esc(c.q)}</div>${c.g?'':`<div style="font-size:14px;font-weight:600;color:var(--a);margin-top:4px">${esc(c.a)}</div>`}<div class="mn" style="font-size:11px;color:var(--mut);margin-top:6px">${st}</div></div>`};
- const p=planTopic(w),pn=p.q.filter(c=>!seen(c.id)).length,pr=p.q.length-pn;$('tshp').textContent='Harjuta · '+[pn?pn+' uut':'',pr?pr+' kordust':''].filter(Boolean).join(' + ');$('tshp').onclick=()=>{$('tsh').classList.remove('up');startSession(p)};
+ const p=planTopic(w),pn=p.q.filter(c=>!seen(c.id)).length,pr=p.q.length-pn;$('tshp').textContent=p.q.length?'Harjuta · '+[pn?pn+' uut':'',pr?pr+' kordust':''].filter(Boolean).join(' + '):'Harjuta · täna tehtud ✓';$('tshp').classList.toggle('ghost',!p.q.length);$('tshp').onclick=()=>{if(!p.q.length)return;$('tsh').classList.remove('up');startSession(p)};
  $('tshm').style.display=MEAN.some(m=>m.w===w)?'':'none';{const k=ktFor(w),last=S.kt&&S.kt[w];$('tshk').style.display=k.length?'':'none';$('tshk').innerHTML='Mini-kontrolltöö<span class="ktbs">'+(last?`viimati ${last.p}/${last.m}`:`${Math.min(KTMAX,k.length)} küsimust`)+' · kõik õigesti → kuldne</span>';$('tshk').onclick=()=>{const b=$('tshk');if(b.dataset.go)return;b.dataset.go=1;const r=b.getBoundingClientRect();bitBurst(r.left+r.width/2,r.top+r.height/2,15,1);setTimeout(()=>{delete b.dataset.go;b.classList.remove('hold');$('tsh').classList.remove('up');ktStart(w)},RM?0:380)}}tshmLabel();$('tshm').onclick=()=>openMean(w);$('tsha').textContent=`või õpi kogu teema korraga · ${all.length} kaarti →`;$('tsha').onclick=()=>{$('tsh').classList.remove('up');const al2=all.concat(XTRA.filter(c=>inW(c,w)));startSession({q:calcLast(al2.filter(c=>!seen(c.id))).concat(shuf(al2.filter(c=>seen(c.id)))),kind:TOPICS[w].n+' · kogu teema',tw:w},Math.max(15,Math.ceil(al2.length*1.2)))};
  $('tsh').classList.add('up')}
 // ---------- nime filter ----------
